@@ -1,0 +1,36 @@
+@using HackerTerminal.Controllers
+@model IEnumerable<LigneClassement>
+@{
+    ViewData["Title"] = "Classement";
+}
+
+<h2 class="mb-3">Classement des hackers</h2>
+
+@if (!Model.Any())
+{
+    <p>Aucun joueur pour le moment.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Rang</th>
+                <th>Pseudo</th>
+                <th>Score</th>
+                <th>Missions terminées</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ligne in Model)
+            {
+                <tr class="@(ligne.EstMoi ? "table-success fw-bold" : "")">
+                    <td>@ligne.Rang</td>
+                    <td>@ligne.Pseudo @(ligne.EstMoi ? "(moi)" : "")</td>
+                    <td>@ligne.Score</td>
+                    <td>@ligne.MissionsTerminees</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

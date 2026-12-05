@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-3">Connexion</h2>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success">@TempData["Message"]</div>
+        }
+        @if (ViewData["Erreur"] != null)
+        {
+            <div class="alert alert-danger">@ViewData["Erreur"]</div>
+        }
+
+        <form asp-controller="Compte" asp-action="Connexion" method="post">
+            <div class="mb-3">
+                <label class="form-label">Pseudo</label>
+                <input class="form-control" name="pseudo" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mot de passe</label>
+                <input class="form-control" name="motDePasse" type="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+            <a asp-controller="Compte" asp-action="Inscription" class="btn btn-link">Créer un compte</a>
+        </form>
+    </div>
+</div>

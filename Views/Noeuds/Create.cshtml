@@ -1,0 +1,47 @@
+@model HackerTerminal.Models.Noeud
+@{
+    ViewData["Title"] = "Ajouter un nœud";
+    var missions = ViewBag.Missions as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    var parents = ViewBag.Parents as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<h2>Ajouter un nœud</h2>
+
+@if (ViewData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@ViewData["Erreur"]</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Mission</label>
+        <select class="form-select" asp-items="missions" asp-for="MissionId" required></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dossier parent</label>
+        <select class="form-select" asp-items="parents" asp-for="ParentId">
+            <option value="">(aucun - racine)</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nom</label>
+        <input class="form-control" asp-for="Nom" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Type</label>
+        <select class="form-select" asp-for="Type" required>
+            <option value="dossier">dossier</option>
+            <option value="fichier">fichier</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contenu (fichiers uniquement)</label>
+        <textarea class="form-control" asp-for="Contenu" rows="4"></textarea>
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" asp-for="Cache" />
+        <label class="form-check-label">Caché (visible seulement avec ls -a)</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

@@ -1,0 +1,26 @@
+@model HackerTerminal.Models.Mission
+@{
+    ViewData["Title"] = "Détails de la mission";
+}
+
+<h2>Détails de la mission</h2>
+
+@if (ViewData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@ViewData["Erreur"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-2">Numéro</dt><dd class="col-sm-10">@Model.Numero</dd>
+    <dt class="col-sm-2">Titre</dt><dd class="col-sm-10">@Model.Titre</dd>
+    <dt class="col-sm-2">Histoire</dt><dd class="col-sm-10">@Model.Histoire</dd>
+    <dt class="col-sm-2">Objectif</dt><dd class="col-sm-10">@Model.Objectif</dd>
+    <dt class="col-sm-2">Réponse attendue</dt><dd class="col-sm-10">@Model.ReponseAttendue</dd>
+    <dt class="col-sm-2">Indice</dt><dd class="col-sm-10">@Model.Indice</dd>
+    <dt class="col-sm-2">Points</dt><dd class="col-sm-10">@Model.Points</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</p>
