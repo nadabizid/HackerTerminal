@@ -1,0 +1,31 @@
+@model HackerTerminal.Models.Mission
+@{
+    ViewData["Title"] = "Mission réussie";
+    int? suivanteId = ViewBag.SuivanteId;
+}
+
+<div class="reussite apparait">
+    <div class="trophee">🏆</div>
+    <div class="etoiles">
+        <span>⭐</span><span>⭐</span><span>⭐</span>
+    </div>
+    <h1 class="titre-pixel">Niveau @Model.Numero terminé !</h1>
+    <p class="sous-titre">« @Model.Titre » : le collectif Ombre a bien reçu les données. Beau travail, agent&nbsp;!</p>
+
+    <div class="carte-jeu reussite-recap">
+        <div><span class="objectif-label">RÉCOMPENSE</span><div class="reussite-xp">+@Model.Points XP</div></div>
+        <div class="reussite-note">−20 XP par indice utilisé (minimum 10 XP)</div>
+    </div>
+
+    <div class="briefing-boutons centre">
+        @if (suivanteId != null)
+        {
+            <a class="btn-jeu grand" asp-action="Mission" asp-route-id="@suivanteId">NIVEAU SUIVANT ▶</a>
+        }
+        else
+        {
+            <p class="sous-titre">🎉 Tu as terminé toutes les missions disponibles. Légendaire&nbsp;!</p>
+        }
+        <a class="btn-jeu secondaire" asp-action="Index">🗺️ Toutes les missions</a>
+    </div>
+</div>
