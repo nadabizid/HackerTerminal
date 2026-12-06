@@ -21,11 +21,6 @@ public class JeuController : Controller
     /// <summary>Renvoie l'id du joueur connecté, ou null s'il n'est pas connecté.</summary>
     private int? JoueurConnecte()
     {
-        // TEMP-INTEGRATION : à supprimer quand la connexion de Samar est branchée
-        if (HttpContext.Session.GetInt32(SessionKeys.JoueurId) == null)
-            HttpContext.Session.SetInt32(SessionKeys.JoueurId, 1);
-        // FIN TEMP-INTEGRATION
-
         return HttpContext.Session.GetInt32(SessionKeys.JoueurId);
     }
 

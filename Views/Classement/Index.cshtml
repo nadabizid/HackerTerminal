@@ -2,35 +2,36 @@
 @model IEnumerable<LigneClassement>
 @{
     ViewData["Title"] = "Classement";
+    var lignes = Model.ToList();
 }
 
-<h2 class="mb-3">Classement des hackers</h2>
+<div class="classement apparait">
+    <h1 class="titre-pixel">🏆 Classement des hackers</h1>
+    <p class="sous-titre">Les meilleurs agents du collectif Ombre.</p>
 
-@if (!Model.Any())
-{
-    <p>Aucun joueur pour le moment.</p>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Rang</th>
-                <th>Pseudo</th>
-                <th>Score</th>
-                <th>Missions terminées</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var ligne in Model)
+    @if (!lignes.Any())
+    {
+        <div class="carte-jeu">Aucun joueur pour le moment. Sois le premier&nbsp;!</div>
+    }
+    else
+    {
+        <div class="carte-jeu classement-carte">
+            @foreach (var ligne in lignes)
             {
-                <tr class="@(ligne.EstMoi ? "table-success fw-bold" : "")">
-                    <td>@ligne.Rang</td>
-                    <td>@ligne.Pseudo @(ligne.EstMoi ? "(moi)" : "")</td>
-                    <td>@ligne.Score</td>
-                    <td>@ligne.MissionsTerminees</td>
-                </tr>
+                var medaille = ligne.Rang switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => "#" + ligne.Rang };
+                <div class="classement-ligne @(ligne.EstMoi ? "moi" : "") @(ligne.Rang <= 3 ? "podium" : "")">
+                    <span class="classement-rang">@medaille</span>
+                    <span class="classement-pseudo">
+                        👾 @ligne.Pseudo
+                        @if (ligne.EstMoi)
+                        {
+                            <span class="puce cyan">toi</span>
+                        }
+                    </span>
+                    <span class="classement-missions">🎯 @ligne.MissionsTerminees mission(s)</span>
+                    <span class="puce xp">⭐ @ligne.Score XP</span>
+                </div>
             }
-        </tbody>
-    </table>
-}
+        </div>
+    }
+</div>

@@ -2,30 +2,36 @@
     ViewData["Title"] = "Connexion";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <h2 class="mb-3">Connexion</h2>
+<div class="compte apparait">
+    <div class="compte-icone">🔐</div>
+    <h1 class="titre-pixel">Connexion</h1>
+    <p class="sous-titre">Identifie-toi pour reprendre tes missions, agent.</p>
 
+    <div class="carte-jeu compte-carte">
         @if (TempData["Message"] != null)
         {
-            <div class="alert alert-success">@TempData["Message"]</div>
+            <div class="message-jeu ok">✔ @TempData["Message"]</div>
         }
         @if (ViewData["Erreur"] != null)
         {
-            <div class="alert alert-danger">@ViewData["Erreur"]</div>
+            <div class="message-jeu erreur">✖ @ViewData["Erreur"]</div>
         }
 
         <form asp-controller="Compte" asp-action="Connexion" method="post">
             <div class="mb-3">
-                <label class="form-label">Pseudo</label>
+                <label class="form-label objectif-label">PSEUDO</label>
                 <input class="form-control" name="pseudo" required />
             </div>
-            <div class="mb-3">
-                <label class="form-label">Mot de passe</label>
+            <div class="mb-4">
+                <label class="form-label objectif-label">MOT DE PASSE</label>
                 <input class="form-control" name="motDePasse" type="password" required />
             </div>
-            <button type="submit" class="btn btn-primary">Se connecter</button>
-            <a asp-controller="Compte" asp-action="Inscription" class="btn btn-link">Créer un compte</a>
+            <button type="submit" class="btn-jeu w-100 justify-content-center">▶ SE CONNECTER</button>
         </form>
+
+        <p class="compte-lien">
+            Pas encore de compte ?
+            <a asp-controller="Compte" asp-action="Inscription">Crée-le ici</a>
+        </p>
     </div>
 </div>

@@ -358,3 +358,38 @@ a.niveau:hover { color: var(--texte); transform: translateY(-8px) scale(1.02); }
     .accueil-titre { font-size: 20px; }
     .victoire-titre { font-size: 26px; }
 }
+
+/* ============================ COMPTE (connexion, inscription) ============================ */
+.compte { max-width: 480px; margin: 10px auto; text-align: center; }
+.compte-icone { font-size: 64px; animation: flotte 2.5s ease-in-out infinite; }
+.compte-carte { text-align: left; margin-top: 20px; }
+.compte-lien { text-align: center; margin: 18px 0 0; color: var(--texte-doux); }
+.aide-champ { color: var(--texte-doux); font-family: var(--code); font-size: 11px; letter-spacing: 0; }
+.message-jeu { border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-weight: 600; }
+.message-jeu.ok { background: rgba(57, 255, 136, 0.12); border: 1px solid var(--vert); color: var(--vert); }
+.message-jeu.erreur { background: rgba(255, 46, 151, 0.12); border: 1px solid var(--rose); color: #ff8cc4; }
+
+/* ============================ CLASSEMENT ============================ */
+.classement { max-width: 820px; margin: 0 auto; }
+.classement-carte { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.classement-ligne {
+    display: grid;
+    grid-template-columns: 70px 1fr auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(13, 11, 31, 0.6);
+    border: 1px solid var(--bord);
+    transition: transform 0.15s;
+}
+.classement-ligne:hover { transform: translateX(4px); }
+.classement-ligne.podium { border-color: var(--jaune); }
+.classement-ligne.moi { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 240, 255, 0.35); }
+.classement-rang { font-family: var(--pixel); font-size: 18px; text-align: center; color: var(--texte-doux); }
+.classement-pseudo { font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.classement-missions { color: var(--texte-doux); font-size: 14px; }
+@media (max-width: 600px) {
+    .classement-ligne { grid-template-columns: 50px 1fr; }
+    .classement-missions { display: none; }
+}

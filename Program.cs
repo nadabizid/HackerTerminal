@@ -1,6 +1,6 @@
 using HackerTerminal.Contracts;
 using HackerTerminal.Data;
-using HackerTerminal.Fakes;
+using HackerTerminal.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,25 +22,17 @@ builder.Services.AddSession(options =>
 });
 
 // =====================================================================
-//  INJECTION DE DÉPENDANCES : les 3 parties du projet
-//  Pendant le développement : les FAKE (chacun teste sa partie seul).
-//  Jour de l'intégration : commenter la ligne FAKE, décommenter la vraie.
+//  INJECTION DE DÉPENDANCES : les vraies classes des 3 parties
 // =====================================================================
 
-// Partie Personne 3 : accès aux missions et aux fichiers
-builder.Services.AddSingleton<INoeudRepository, FakeNoeudRepository>();
-// builder.Services.AddScoped<INoeudRepository, NoeudRepository>();
+// Samar : accès aux missions et aux fichiers
+builder.Services.AddScoped<INoeudRepository, NoeudRepository>();
 
-// Partie Personne 1 : moteur du terminal
-builder.Services.AddSingleton<ITerminalService, FakeTerminalService>();
-// builder.Services.AddScoped<ITerminalService, TerminalService>();
+// Eya : moteur du terminal
+builder.Services.AddScoped<ITerminalService, TerminalService>();
 
-// Partie Personne 3 : joueurs et progression
-builder.Services.AddSingleton<IProgressionService, FakeProgressionService>();
-// builder.Services.AddScoped<IProgressionService, ProgressionService>();
-
-// ⚠️ À l'intégration, passer les 3 lignes en AddScoped (les vraies classes utilisent
-//    HackerDbContext, qui est Scoped : un Singleton ne peut pas en dépendre).
+// Samar : joueurs et progression
+builder.Services.AddScoped<IProgressionService, ProgressionService>();
 
 var app = builder.Build();
 

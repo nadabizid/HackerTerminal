@@ -2,30 +2,36 @@
     ViewData["Title"] = "Inscription";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <h2 class="mb-3">Créer un compte</h2>
+<div class="compte apparait">
+    <div class="compte-icone">🕵️</div>
+    <h1 class="titre-pixel">Rejoins Ombre</h1>
+    <p class="sous-titre">Crée ton compte d'agent et commence ta première mission.</p>
 
+    <div class="carte-jeu compte-carte">
         @if (ViewData["Erreur"] != null)
         {
-            <div class="alert alert-danger">@ViewData["Erreur"]</div>
+            <div class="message-jeu erreur">✖ @ViewData["Erreur"]</div>
         }
 
         <form asp-controller="Compte" asp-action="Inscription" method="post">
             <div class="mb-3">
-                <label class="form-label">Pseudo (3 à 20 caractères)</label>
+                <label class="form-label objectif-label">PSEUDO <span class="aide-champ">(3 à 20 caractères)</span></label>
                 <input class="form-control" name="pseudo" maxlength="20" required />
             </div>
             <div class="mb-3">
-                <label class="form-label">Mot de passe (au moins 4 caractères)</label>
+                <label class="form-label objectif-label">MOT DE PASSE <span class="aide-champ">(au moins 4 caractères)</span></label>
                 <input class="form-control" name="motDePasse" type="password" required />
             </div>
-            <div class="mb-3">
-                <label class="form-label">Confirmer le mot de passe</label>
+            <div class="mb-4">
+                <label class="form-label objectif-label">CONFIRMATION</label>
                 <input class="form-control" name="confirmation" type="password" required />
             </div>
-            <button type="submit" class="btn btn-primary">S'inscrire</button>
-            <a asp-controller="Compte" asp-action="Connexion" class="btn btn-link">J'ai déjà un compte</a>
+            <button type="submit" class="btn-jeu rose w-100 justify-content-center">★ CRÉER MON COMPTE</button>
         </form>
+
+        <p class="compte-lien">
+            Déjà agent ?
+            <a asp-controller="Compte" asp-action="Connexion">Connecte-toi</a>
+        </p>
     </div>
 </div>

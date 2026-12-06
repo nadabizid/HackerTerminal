@@ -65,6 +65,11 @@ public class NoeudsController : Controller
     {
         if (!EstAdmin()) return RedirectToAction("Connexion", "Compte");
 
+        // La propriété de navigation "Mission" n'est pas envoyée par le formulaire :
+        // on l'ignore dans la validation (sinon ModelState est toujours invalide).
+        ModelState.Remove(nameof(Noeud.Mission));
+        ModelState.Remove(nameof(Noeud.Parent));
+
         if (!ModelState.IsValid)
         {
             ChargerListes();
@@ -102,6 +107,11 @@ public class NoeudsController : Controller
         if (!EstAdmin()) return RedirectToAction("Connexion", "Compte");
 
         if (id != noeud.Id) return NotFound();
+        // La propriété de navigation "Mission" n'est pas envoyée par le formulaire :
+        // on l'ignore dans la validation (sinon ModelState est toujours invalide).
+        ModelState.Remove(nameof(Noeud.Mission));
+        ModelState.Remove(nameof(Noeud.Parent));
+
         if (!ModelState.IsValid)
         {
             ChargerListes();
