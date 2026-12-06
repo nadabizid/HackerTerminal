@@ -1,0 +1,87 @@
+@model HackerTerminal.Models.Mission
+@{
+    ViewData["Title"] = "Mission " + Model.Numero;
+}
+
+<div class="jeu apparait">
+    @* ---------- Barre d'infos façon HUD de jeu ---------- *@
+    <div class="hud">
+        <div class="hud-mission">
+            <span class="puce cyan">NIVEAU @Model.Numero</span>
+            <strong>@Model.Titre</strong>
+        </div>
+        <div class="hud-stats">
+            <span class="puce" title="Commandes tapées">⌨️ <span id="nbCommandes">0</span></span>
+            <span class="puce" title="Indices utilisés">💡 <span id="nbIndices">0</span></span>
+            <span class="puce xp">⭐ +@Model.Points XP</span>
+            <a class="btn-jeu petit secondaire" asp-action="Index">✕ Quitter</a>
+        </div>
+    </div>
+
+    <div class="jeu-grille">
+        @* ---------- Le terminal ---------- *@
+        <div class="fenetre">
+            <div class="fenetre-barre">
+                <span class="point rouge"></span><span class="point jaune"></span><span class="point vert"></span>
+                <span class="fenetre-titre">ombre@cybercorp — bash</span>
+            </div>
+            @* data-mission-id sert au JavaScript pour la redirection après la réussite *@
+            <div id="terminal" class="terminal" data-mission-id="@Model.Id">
+                <div id="sortie"></div>
+                <div class="ligne-saisie">
+                    <span id="invite" class="invite">hacker@cybercorp:/$</span>
+                    <input id="saisie" class="saisie" type="text"
+                           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
+                </div>
+            </div>
+        </div>
+
+        @* ---------- Panneau d'aide : Bit + objectif + commandes cliquables ---------- *@
+        <aside class="aide">
+            <div class="carte-jeu aide-bloc">
+                <div class="aide-bit">
+                    <span class="mascotte petite">🤖</span>
+                    <p id="bitMessage" class="bit-bulle">Salut agent ! Commence par <b>ls</b> pour voir les fichiers.</p>
+                </div>
+            </div>
+
+            <div class="carte-jeu aide-bloc">
+                <div class="objectif-label">🎯 OBJECTIF</div>
+                <div class="objectif-texte petit">@Model.Objectif</div>
+            </div>
+
+            <div class="carte-jeu aide-bloc">
+                <div class="objectif-label">⚡ COMMANDES RAPIDES</div>
+                <p class="aide-astuce">Clique pour l'écrire dans le terminal :</p>
+                <div class="raccourcis">
+                    <button type="button" class="raccourci" data-cmd="help">help</button>
+                    <button type="button" class="raccourci" data-cmd="ls">ls</button>
+                    <button type="button" class="raccourci" data-cmd="ls -a">ls -a</button>
+                    <button type="button" class="raccourci" data-cmd="pwd">pwd</button>
+                    <button type="button" class="raccourci" data-cmd="cd ">cd …</button>
+                    <button type="button" class="raccourci" data-cmd="cd ..">cd ..</button>
+                    <button type="button" class="raccourci" data-cmd="cat ">cat …</button>
+                    <button type="button" class="raccourci" data-cmd="grep ">grep …</button>
+                    <button type="button" class="raccourci" data-cmd="find ">find …</button>
+                    <button type="button" class="raccourci" data-cmd="clear">clear</button>
+                    <button type="button" class="raccourci indice" data-cmd="hint">💡 hint</button>
+                    <button type="button" class="raccourci valider" data-cmd="submit ">✔ submit …</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@* ---------- Écran de victoire ---------- *@
+<div id="succes" class="victoire cache">
+    <canvas id="confettis"></canvas>
+    <div class="victoire-boite">
+        <div class="victoire-titre">MISSION<br />RÉUSSIE !</div>
+        <div class="victoire-xp">+@Model.Points XP</div>
+        <div class="victoire-sous">Chargement de la suite…</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/terminal.js" asp-append-version="true"></script>
+}

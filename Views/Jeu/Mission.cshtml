@@ -1,0 +1,56 @@
+@model HackerTerminal.Models.Mission
+@{
+    ViewData["Title"] = Model.Titre;
+}
+
+<div class="briefing apparait">
+    <div class="briefing-niveau">
+        <span class="puce cyan">NIVEAU @Model.Numero</span>
+        <span class="puce xp">⭐ +@Model.Points XP</span>
+    </div>
+    <h1 class="titre-pixel">@Model.Titre</h1>
+
+    @* Boîte de dialogue façon jeu de rôle : Bit, le robot du collectif, raconte l'histoire *@
+    <div class="dialogue">
+        <div class="dialogue-perso">
+            <div class="mascotte">🤖</div>
+            <div class="mascotte-nom">BIT</div>
+        </div>
+        <div class="dialogue-bulle">
+            <p id="histoire" class="dialogue-texte" data-texte="@Model.Histoire"></p>
+            <span id="suite" class="dialogue-suite">▼ clique pour tout afficher</span>
+        </div>
+    </div>
+
+    <div class="objectif-carte">
+        <div class="objectif-icone">🎯</div>
+        <div>
+            <div class="objectif-label">TON OBJECTIF</div>
+            <div class="objectif-texte">@Model.Objectif</div>
+        </div>
+    </div>
+
+    <div class="briefing-boutons">
+        <a class="btn-jeu grand" asp-action="Jouer" asp-route-id="@Model.Id">▶ LANCER LA MISSION</a>
+        <a class="btn-jeu secondaire" asp-action="Index">← Retour</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Effet "machine à écrire" (clic = tout afficher d'un coup)
+        (function () {
+            const el = document.getElementById("histoire");
+            const suite = document.getElementById("suite");
+            const texte = el.dataset.texte || "";
+            let i = 0;
+            const timer = setInterval(() => {
+                el.textContent = texte.slice(0, ++i);
+                if (i >= texte.length) { clearInterval(timer); suite.textContent = "✔"; }
+            }, 22);
+            el.parentElement.addEventListener("click", () => {
+                clearInterval(timer); el.textContent = texte; suite.textContent = "✔";
+            });
+        })();
+    </script>
+}

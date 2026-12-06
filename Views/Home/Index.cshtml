@@ -1,8 +1,84 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Accueil";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="accueil-hero apparait">
+    <div class="accueil-texte">
+        <span class="puce cyan">🎮 Jeu éducatif · Linux</span>
+        <h1 class="titre-pixel accueil-titre">
+            Deviens le <span class="neon-rose">hacker</span><br />le plus rusé du réseau
+        </h1>
+        <p class="sous-titre">
+            Infiltre les serveurs de <strong>CyberCorp</strong>, fouille leurs fichiers et trouve les mots de passe cachés…
+            en tapant de <strong>vraies commandes Linux</strong>. Chaque mission te rend plus fort&nbsp;!
+        </p>
+        <div class="accueil-boutons">
+            <a class="btn-jeu grand" asp-controller="Jeu" asp-action="Index">▶ JOUER</a>
+            <a class="btn-jeu secondaire" href="/Classement">🏆 Classement</a>
+        </div>
+    </div>
+
+    @* Petit terminal qui se tape tout seul *@
+    <div class="demo-terminal">
+        <div class="fenetre-barre">
+            <span class="point rouge"></span><span class="point jaune"></span><span class="point vert"></span>
+            <span class="fenetre-titre">ombre@cybercorp: ~</span>
+        </div>
+        <pre id="demo" class="demo-texte"></pre>
+    </div>
+</section>
+
+<section class="accueil-cartes">
+    <div class="carte-jeu carte-info apparait" style="animation-delay:.1s">
+        <div class="carte-info-icone">🕵️</div>
+        <h3>Des missions</h3>
+        <p>Une histoire d'espionnage en plusieurs chapitres. Chaque mission débloque la suivante.</p>
+    </div>
+    <div class="carte-jeu carte-info apparait" style="animation-delay:.2s">
+        <div class="carte-info-icone">⌨️</div>
+        <h3>De vraies commandes</h3>
+        <p><code>ls</code>, <code>cd</code>, <code>cat</code>, <code>grep</code>, <code>find</code>… celles qu'utilisent les vrais informaticiens.</p>
+    </div>
+    <div class="carte-jeu carte-info apparait" style="animation-delay:.3s">
+        <div class="carte-info-icone">⭐</div>
+        <h3>Des points</h3>
+        <p>Gagne de l'XP à chaque mission, utilise les indices avec sagesse et grimpe au classement.</p>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Démo : des commandes se tapent toutes seules, en boucle
+        (function () {
+            const el = document.getElementById("demo");
+            const scenario = [
+                ["$ ", "ls"], ["", "home/  readme.txt"],
+                ["$ ", "cd home/karim"], ["$ ", "cat notes.txt"],
+                ["", "mot de passe = ********"],
+                ["$ ", "submit ********"], ["", "✔ ACCÈS AUTORISÉ  +100 XP"]
+            ];
+            let ligne = 0, car = 0, texte = "";
+            function etape() {
+                if (ligne >= scenario.length) {
+                    setTimeout(() => { ligne = 0; car = 0; texte = ""; el.textContent = ""; etape(); }, 2500);
+                    return;
+                }
+                const [invite, contenu] = scenario[ligne];
+                const estCommande = invite !== "";
+                if (car === 0) texte += invite;
+                if (estCommande && car < contenu.length) {
+                    texte += contenu[car++];
+                    el.textContent = texte + "▌";
+                    setTimeout(etape, 70);
+                } else {
+                    if (!estCommande) texte += contenu;
+                    texte += "\n";
+                    el.textContent = texte + "▌";
+                    ligne++; car = 0;
+                    setTimeout(etape, estCommande ? 350 : 600);
+                }
+            }
+            etape();
+        })();
+    </script>
+}

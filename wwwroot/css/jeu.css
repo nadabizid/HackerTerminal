@@ -1,0 +1,360 @@
+/* =====================================================================
+   Hacker Terminal : pages du jeu (accueil, missions, briefing, terminal,
+   victoire). Partie de Nada. Les couleurs viennent de site.css (:root).
+   ===================================================================== */
+
+/* ============================ ACCUEIL ============================ */
+.accueil-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 30px 0 50px;
+}
+.accueil-titre { font-size: 30px; margin: 18px 0; }
+.neon-rose { color: var(--rose); text-shadow: 0 0 18px rgba(255, 46, 151, 0.8); }
+.accueil-boutons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; align-items: center; }
+
+.demo-terminal {
+    border-radius: var(--rayon);
+    overflow: hidden;
+    border: 1px solid var(--bord);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.25), 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: flotte 5s ease-in-out infinite;
+    transform: rotate(1.5deg);
+}
+.demo-texte {
+    margin: 0;
+    min-height: 230px;
+    background: #07061a;
+    color: var(--vert);
+    padding: 18px 20px;
+    font-family: var(--code);
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.accueil-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.carte-info { text-align: center; transition: transform 0.2s, border-color 0.2s; }
+.carte-info:hover { transform: translateY(-6px) rotate(-0.5deg); border-color: var(--cyan); }
+.carte-info-icone { font-size: 42px; margin-bottom: 10px; animation: flotte 3s ease-in-out infinite; }
+.carte-info h3 { font-family: var(--pixel); font-size: 13px; line-height: 1.6; color: var(--cyan); margin-bottom: 12px; }
+.carte-info p { color: var(--texte-doux); margin: 0; }
+.carte-info code, .aide code { color: var(--jaune); background: rgba(255, 225, 77, 0.1); padding: 1px 5px; border-radius: 5px; }
+
+/* ===================== FENÊTRE (terminal de démo et terminal du jeu) ===================== */
+.fenetre-barre {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #1d1846;
+    padding: 10px 14px;
+}
+.point { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.point.rouge { background: #ff5f57; }
+.point.jaune { background: #febc2e; }
+.point.vert { background: #28c840; }
+.fenetre-titre { margin-left: 10px; color: var(--texte-doux); font-size: 13px; }
+
+/* ============================ LISTE DES MISSIONS ============================ */
+.missions-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.progression { min-width: 300px; padding: 16px 20px; }
+.progression-ligne { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 10px; font-weight: 600; }
+.barre-xp { height: 14px; background: rgba(13, 11, 31, 0.8); border-radius: 999px; overflow: hidden; border: 1px solid var(--bord); }
+.barre-xp-remplie {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--jaune), var(--vert));
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255, 225, 77, 0.6);
+    transition: width 1s;
+}
+
+.niveaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+
+.niveau {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 26px 18px 18px;
+    border-radius: 20px;
+    background: var(--carte);
+    border: 2px solid var(--bord);
+    color: var(--texte);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+a.niveau:hover { color: var(--texte); transform: translateY(-8px) scale(1.02); }
+.niveau.dispo { border-color: var(--cyan); box-shadow: 0 0 22px rgba(0, 240, 255, 0.3); }
+.niveau.dispo:hover { box-shadow: 0 0 34px rgba(0, 240, 255, 0.55); }
+.niveau.termine { border-color: var(--vert); }
+.niveau.termine:hover { box-shadow: 0 0 28px rgba(57, 255, 136, 0.45); }
+.niveau.verrouille { opacity: 0.45; filter: grayscale(0.7); border-style: dashed; cursor: not-allowed; }
+
+.niveau-bulle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--pixel);
+    font-size: 22px;
+    color: #0d0b1f;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), inset 0 -6px 0 rgba(0, 0, 0, 0.2);
+}
+.niveau.dispo .niveau-bulle { animation: flotte 2.2s ease-in-out infinite; }
+.niveau.termine .niveau-bulle { background: linear-gradient(135deg, var(--vert), #12c26b); }
+.niveau.verrouille .niveau-bulle { background: #2b2650; font-size: 26px; }
+
+.niveau-num { font-family: var(--pixel); font-size: 9px; color: var(--texte-doux); letter-spacing: 1px; margin-top: 6px; }
+.niveau-titre { font-weight: 700; font-size: 18px; }
+.niveau-difficulte span { filter: grayscale(1); opacity: 0.3; font-size: 13px; }
+.niveau-difficulte span.on { filter: none; opacity: 1; }
+.niveau-pied { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 8px; color: var(--texte-doux); font-size: 13px; }
+.niveau-action { font-weight: 700; color: var(--cyan); }
+.niveau.termine .niveau-action { color: var(--vert); }
+
+.niveau-badge {
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    font-family: var(--pixel);
+    font-size: 8px;
+    background: var(--rose);
+    color: #fff;
+    padding: 7px 9px;
+    border-radius: 8px;
+    transform: rotate(6deg);
+    box-shadow: 0 0 14px rgba(255, 46, 151, 0.7);
+    animation: badge 1.2s ease-in-out infinite;
+}
+@keyframes badge { 50% { transform: rotate(6deg) scale(1.1); } }
+
+/* ============================ BRIEFING (intro de mission) ============================ */
+.briefing { max-width: 860px; margin: 0 auto; }
+.briefing-niveau { display: flex; gap: 10px; margin-bottom: 14px; }
+
+.dialogue { display: flex; gap: 18px; align-items: flex-start; margin: 22px 0; }
+.dialogue-perso { text-align: center; flex-shrink: 0; }
+.mascotte {
+    font-size: 64px;
+    animation: flotte 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.6));
+}
+.mascotte.petite { font-size: 38px; }
+.mascotte-nom { font-family: var(--pixel); font-size: 10px; color: var(--cyan); margin-top: 4px; }
+
+.dialogue-bulle {
+    position: relative;
+    flex: 1;
+    background: #f6f4ff;
+    color: #1b1640;
+    border-radius: 18px;
+    padding: 20px 22px 30px;
+    border: 4px solid #1b1640;
+    box-shadow: 6px 6px 0 var(--rose);
+    cursor: pointer;
+}
+.dialogue-bulle::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 26px;
+    border: 10px solid transparent;
+    border-right-color: #1b1640;
+    border-width: 10px 14px 10px 4px;
+}
+.dialogue-texte { margin: 0; font-size: 17px; line-height: 1.7; min-height: 3.4em; white-space: pre-wrap; }
+.dialogue-suite {
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+    font-size: 12px;
+    color: var(--violet);
+    animation: flotte 1s ease-in-out infinite;
+}
+
+.objectif-carte {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: rgba(255, 225, 77, 0.1);
+    border: 2px dashed var(--jaune);
+    border-radius: var(--rayon);
+    padding: 16px 20px;
+}
+.objectif-icone { font-size: 34px; }
+.objectif-label { font-family: var(--pixel); font-size: 9px; color: var(--jaune); margin-bottom: 6px; letter-spacing: 1px; }
+.objectif-texte { font-size: 18px; font-weight: 700; }
+.objectif-texte.petit { font-size: 15px; }
+
+.briefing-boutons { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.briefing-boutons.centre { justify-content: center; }
+
+/* ============================ TERMINAL DU JEU ============================ */
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+}
+.hud-mission { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.hud-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.jeu-grille { display: grid; grid-template-columns: 1fr 300px; gap: 18px; }
+
+.fenetre {
+    border-radius: var(--rayon);
+    overflow: hidden;
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3), 0 0 80px rgba(139, 92, 246, 0.2);
+}
+
+.terminal {
+    height: 62vh;
+    min-height: 400px;
+    overflow-y: auto;
+    padding: 16px 18px;
+    background-color: #07061a;
+    background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+    font-family: var(--code);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--vert);
+    cursor: text;
+}
+.terminal::-webkit-scrollbar { width: 10px; }
+.terminal::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 10px; }
+
+.ligne { white-space: pre-wrap; word-break: break-word; min-height: 1.55em; animation: apparait 0.15s ease-out; }
+.ligne.commande { color: #ffffff; }
+.ligne.commande .ligne-invite { color: var(--cyan); }
+.ligne.systeme { color: var(--texte-doux); }
+.ligne.indice {
+    color: var(--jaune);
+    background: rgba(255, 225, 77, 0.08);
+    border-left: 3px solid var(--jaune);
+    padding: 4px 10px;
+    margin: 4px 0;
+    border-radius: 0 8px 8px 0;
+}
+.ligne.erreur { color: #ff6b8b; }
+.ligne.ok { color: var(--vert); font-weight: 700; text-shadow: 0 0 10px var(--vert); }
+
+.ligne-saisie { display: flex; align-items: center; }
+.invite { color: var(--cyan); white-space: nowrap; margin-right: 8px; font-weight: 600; }
+.saisie {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--code);
+    font-size: 15px;
+    caret-color: var(--rose);
+    padding: 0;
+}
+.saisie:disabled { opacity: 0.5; }
+
+/* Panneau d'aide */
+.aide { display: flex; flex-direction: column; gap: 14px; }
+.aide-bloc { padding: 16px; }
+.aide-bit { display: flex; gap: 10px; align-items: flex-start; }
+.bit-bulle {
+    margin: 0;
+    background: #f6f4ff;
+    color: #1b1640;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 4px 4px 0 var(--rose);
+    animation: apparait 0.3s ease-out;
+}
+.aide-astuce { color: var(--texte-doux); font-size: 13px; margin: 0 0 10px; }
+.raccourcis { display: flex; flex-wrap: wrap; gap: 7px; }
+.raccourci {
+    font-family: var(--code);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texte);
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+.raccourci:hover { background: rgba(0, 240, 255, 0.25); transform: translateY(-2px); }
+.raccourci:active { transform: translateY(1px); }
+.raccourci.indice { border-color: var(--jaune); background: rgba(255, 225, 77, 0.12); }
+.raccourci.valider { border-color: var(--vert); background: rgba(57, 255, 136, 0.12); }
+
+/* Écran de victoire */
+.victoire {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 11, 31, 0.85);
+    backdrop-filter: blur(4px);
+}
+.victoire.cache { display: none; }
+#confettis { position: absolute; inset: 0; width: 100%; height: 100%; }
+.victoire-boite { position: relative; text-align: center; animation: zoom 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.victoire-titre {
+    font-family: var(--pixel);
+    font-size: 44px;
+    line-height: 1.4;
+    color: #fff;
+    text-shadow: 4px 4px 0 var(--rose), -3px -3px 0 var(--cyan);
+}
+.victoire-xp {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: var(--pixel);
+    font-size: 26px;
+    color: var(--jaune);
+    text-shadow: 0 0 20px rgba(255, 225, 77, 0.9);
+    animation: zoom 0.6s 0.4s cubic-bezier(.2, 1.6, .4, 1) both, flotte 1.5s 1s ease-in-out infinite;
+}
+.victoire-sous { margin-top: 18px; color: var(--texte-doux); }
+@keyframes zoom { from { transform: scale(0.3); opacity: 0; } }
+
+/* ============================ RÉUSSITE ============================ */
+.reussite { text-align: center; max-width: 700px; margin: 0 auto; }
+.trophee { font-size: 96px; animation: flotte 2s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(255, 225, 77, 0.7)); }
+.etoiles span { display: inline-block; font-size: 40px; animation: zoom 0.5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.etoiles span:nth-child(2) { animation-delay: 0.2s; font-size: 52px; }
+.etoiles span:nth-child(3) { animation-delay: 0.4s; }
+.reussite-recap { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; text-align: left; }
+.reussite-xp { font-family: var(--pixel); font-size: 24px; color: var(--jaune); margin-top: 4px; }
+.reussite-note { color: var(--texte-doux); font-size: 13px; }
+
+/* ============================ PETITS ÉCRANS ============================ */
+@media (max-width: 900px) {
+    .accueil-hero, .jeu-grille { grid-template-columns: 1fr; }
+    .accueil-cartes { grid-template-columns: 1fr; }
+    .accueil-titre { font-size: 20px; }
+    .victoire-titre { font-size: 26px; }
+}

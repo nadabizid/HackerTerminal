@@ -1,0 +1,66 @@
+@model List<HackerTerminal.ViewModels.MissionCarteViewModel>
+@using HackerTerminal.ViewModels
+@{
+    ViewData["Title"] = "Missions";
+    int nbTerminees = ViewBag.NbTerminees;
+    int nbTotal = ViewBag.NbTotal;
+    int xp = ViewBag.Xp;
+    int pourcentage = nbTotal == 0 ? 0 : nbTerminees * 100 / nbTotal;
+}
+
+<div class="missions-entete apparait">
+    <div>
+        <h1 class="titre-pixel">Choisis ta mission</h1>
+        <p class="sous-titre">Le collectif Ombre compte sur toi. Termine une mission pour débloquer la suivante&nbsp;!</p>
+    </div>
+    <div class="carte-jeu progression">
+        <div class="progression-ligne">
+            <span>🎯 @nbTerminees / @nbTotal missions</span>
+            <span class="puce xp">⭐ @xp XP</span>
+        </div>
+        <div class="barre-xp"><div class="barre-xp-remplie" style="width:@pourcentage%"></div></div>
+    </div>
+</div>
+
+<div class="niveaux">
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        var carte = Model[i];
+        var m = carte.Mission;
+        var difficulte = Math.Min(m.Numero, 5);
+        var delai = (i * 0.08).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        if (carte.Etat == EtatMission.Verrouillee)
+        {
+            <div class="niveau verrouille apparait" style="animation-delay:@(delai)s">
+                <div class="niveau-bulle">🔒</div>
+                <div class="niveau-num">NIVEAU @m.Numero</div>
+                <div class="niveau-titre">???</div>
+                <div class="niveau-pied">Termine le niveau @(m.Numero - 1)</div>
+            </div>
+        }
+        else
+        {
+            var classe = carte.Etat == EtatMission.Terminee ? "niveau termine" : "niveau dispo";
+            <a class="@classe apparait" style="animation-delay:@(delai)s" asp-action="Mission" asp-route-id="@m.Id">
+                @if (carte.Etat == EtatMission.Debloquee)
+                {
+                    <span class="niveau-badge">NOUVEAU !</span>
+                }
+                <div class="niveau-bulle">@(carte.Etat == EtatMission.Terminee ? "✔" : m.Numero.ToString())</div>
+                <div class="niveau-num">NIVEAU @m.Numero</div>
+                <div class="niveau-titre">@m.Titre</div>
+                <div class="niveau-difficulte" title="Difficulté">
+                    @for (int d = 1; d <= 5; d++)
+                    {
+                        <span class="@(d <= difficulte ? "on" : "")">⚡</span>
+                    }
+                </div>
+                <div class="niveau-pied">
+                    <span class="puce xp">+@m.Points XP</span>
+                    <span class="niveau-action">@(carte.Etat == EtatMission.Terminee ? "Rejouer ↻" : "Jouer ▶")</span>
+                </div>
+            </a>
+        }
+    }
+</div>
