@@ -1,0 +1,63 @@
+@model HackerTerminal.ViewModels.CertificatViewModel
+@{
+    ViewData["Title"] = "Certificat";
+    var culture = new System.Globalization.CultureInfo("fr-FR");
+}
+
+<div class="certificat-actions apparait">
+    <a class="btn-jeu secondaire" asp-action="Index">← Missions</a>
+    <button type="button" class="btn-jeu" onclick="window.print()">🖨️ Imprimer / enregistrer en PDF</button>
+</div>
+
+<div class="certificat apparait">
+    <div class="certificat-cadre">
+        <div class="certificat-logo">&gt;_ HACKER TERMINAL</div>
+        <div class="certificat-titre">CERTIFICAT DE RÉUSSITE</div>
+        <div class="certificat-sous">Parcours « Les bases de Linux »</div>
+
+        <p class="certificat-texte">Ce certificat est décerné à</p>
+        <div class="certificat-nom">@Model.Pseudo</div>
+
+        <p class="certificat-texte">
+            pour avoir réussi les <strong>@Model.Missions.Count missions</strong> du parcours
+            et démontré sa maîtrise des commandes Linux essentielles :
+        </p>
+        <div class="certificat-commandes">
+            <span>ls</span><span>cd</span><span>pwd</span><span>cat</span><span>grep</span><span>find</span>
+        </div>
+
+        <div class="certificat-infos">
+            <div>
+                <div class="certificat-label">SCORE</div>
+                <div class="certificat-valeur">@Model.Score / @Model.ScoreMax XP</div>
+            </div>
+            <div>
+                <div class="certificat-label">RANG</div>
+                <div class="certificat-valeur">@Model.Rang.Icone @Model.Rang.Titre</div>
+            </div>
+            <div>
+                <div class="certificat-label">DATE</div>
+                <div class="certificat-valeur">@Model.DateObtention.ToString("d MMMM yyyy", culture)</div>
+            </div>
+        </div>
+
+        <div class="certificat-missions">
+            @foreach (var titre in Model.Missions)
+            {
+                <span>✔ @titre</span>
+            }
+        </div>
+
+        <div class="certificat-pied">
+            <div class="certificat-signature">
+                <div class="signature">Collectif Ombre</div>
+                <div class="certificat-label">L'ÉQUIPE HACKER TERMINAL</div>
+            </div>
+            <div class="certificat-sceau">🏆</div>
+            <div class="certificat-code">
+                <div class="certificat-label">N° DE CERTIFICAT</div>
+                <div class="certificat-valeur code">@Model.Code</div>
+            </div>
+        </div>
+    </div>
+</div>

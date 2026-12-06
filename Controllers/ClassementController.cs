@@ -31,6 +31,7 @@ public class ClassementController : Controller
 
         var joueurs = _db.Joueurs
             .AsNoTracking()
+            .Where(j => j.Pseudo != "admin")      // l'admin (enseignant) ne joue pas
             .OrderByDescending(j => j.Score)
             .ThenBy(j => j.Pseudo)
             .ToList();

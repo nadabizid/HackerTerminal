@@ -1,0 +1,128 @@
+@model HackerTerminal.ViewModels.TableauBordViewModel
+@{
+    ViewData["Title"] = "Tableau de bord enseignant";
+    var maxCommande = Model.TopCommandes.Any() ? Model.TopCommandes.Max(c => c.Nombre) : 1;
+}
+
+<div class="tdb apparait">
+    <div class="tdb-entete">
+        <div>
+            <h1 class="titre-pixel">📊 Tableau de bord</h1>
+            <p class="sous-titre">Suivi de la classe : progression, difficultés et commandes utilisées.</p>
+        </div>
+        <span class="puce cyan">Vue enseignant</span>
+    </div>
+
+    @* ---------- Chiffres clés ---------- *@
+    <div class="tdb-kpis">
+        <div class="carte-jeu kpi"><div class="kpi-icone">👥</div><div class="kpi-valeur">@Model.NbJoueurs</div><div class="kpi-label">élèves inscrits</div></div>
+        <div class="carte-jeu kpi"><div class="kpi-icone">✅</div><div class="kpi-valeur">@Model.MissionsTerminees</div><div class="kpi-label">missions réussies</div></div>
+        <div class="carte-jeu kpi"><div class="kpi-icone">🎯</div><div class="kpi-valeur">@Model.TauxReussite %</div><div class="kpi-label">taux de réussite</div></div>
+        <div class="carte-jeu kpi"><div class="kpi-icone">⌨️</div><div class="kpi-valeur">@Model.CommandesTapees</div><div class="kpi-label">commandes tapées</div></div>
+        <div class="carte-jeu kpi"><div class="kpi-icone">💡</div><div class="kpi-valeur">@Model.IndicesUtilises</div><div class="kpi-label">indices demandés</div></div>
+    </div>
+
+    @if (Model.MissionDifficile != null && Model.MissionDifficile.MoyenneIndices > 0)
+    {
+        <div class="tdb-alerte">
+            ⚠️ <strong>Point de blocage :</strong> la mission @Model.MissionDifficile.Numero
+            « @Model.MissionDifficile.Titre » demande en moyenne @Model.MissionDifficile.MoyenneIndices indice(s) par élève
+            (réussite : @Model.MissionDifficile.TauxReussite %). Une explication en classe pourrait aider.
+        </div>
+    }
+
+    <div class="tdb-grille">
+        @* ---------- Par mission ---------- *@
+        <div class="carte-jeu tdb-bloc large">
+            <div class="objectif-label">🗺️ PROGRESSION PAR MISSION</div>
+            <table class="tdb-table">
+                <thead>
+                    <tr><th>Mission</th><th>Commencée</th><th>Réussie</th><th>Réussite</th><th>Indices moy.</th><th>Commandes moy.</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model.ParMission)
+                    {
+                        <tr>
+                            <td><strong>@s.Numero.</strong> @s.Titre</td>
+                            <td>@s.Commencees</td>
+                            <td>@s.Terminees</td>
+                            <td>
+                                <div class="mini-barre"><span style="width:@s.TauxReussite%"></span></div>
+                                <small>@s.TauxReussite %</small>
+                            </td>
+                            <td>@s.MoyenneIndices</td>
+                            <td>@s.MoyenneCommandes</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* ---------- Commandes les plus utilisées ---------- *@
+        <div class="carte-jeu tdb-bloc">
+            <div class="objectif-label">⌨️ COMMANDES LES PLUS UTILISÉES</div>
+            @if (!Model.TopCommandes.Any())
+            {
+                <p class="tdb-vide">Pas encore de données.</p>
+            }
+            @foreach (var c in Model.TopCommandes)
+            {
+                <div class="barre-cmd">
+                    <code>@c.Nom</code>
+                    <div class="barre-cmd-fond"><span style="width:@(c.Nombre * 100 / maxCommande)%"></span></div>
+                    <span class="barre-cmd-nb">@c.Nombre</span>
+                </div>
+            }
+        </div>
+
+        @* ---------- Erreurs fréquentes ---------- *@
+        <div class="carte-jeu tdb-bloc">
+            <div class="objectif-label">❓ COMMANDES INCONNUES TAPÉES</div>
+            <p class="tdb-aide">Ce que les élèves essaient alors que la commande n'existe pas : utile pour repérer les confusions (ex. <code>dir</code> au lieu de <code>ls</code>).</p>
+            @if (!Model.CommandesInconnues.Any())
+            {
+                <p class="tdb-vide">Aucune erreur pour l'instant 👏</p>
+            }
+            else
+            {
+                <div class="raccourcis">
+                    @foreach (var c in Model.CommandesInconnues)
+                    {
+                        <span class="raccourci erreur-cmd">@c.Nom <b>×@c.Nombre</b></span>
+                    }
+                </div>
+            }
+        </div>
+
+        @* ---------- Suivi des élèves ---------- *@
+        <div class="carte-jeu tdb-bloc large">
+            <div class="objectif-label">👩‍🎓 SUIVI DES ÉLÈVES</div>
+            @if (!Model.Eleves.Any())
+            {
+                <p class="tdb-vide">Aucun élève inscrit pour le moment.</p>
+            }
+            else
+            {
+                <table class="tdb-table">
+                    <thead>
+                        <tr><th>Élève</th><th>Rang</th><th>Score</th><th>Missions</th><th>Indices</th><th>Commandes</th><th>Dernière activité</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model.Eleves)
+                        {
+                            <tr>
+                                <td><strong>👾 @e.Pseudo</strong></td>
+                                <td>@e.Rang.Icone @e.Rang.Titre</td>
+                                <td><span class="puce xp">@e.Score XP</span></td>
+                                <td>@e.MissionsTerminees / @Model.NbMissions</td>
+                                <td>@e.Indices</td>
+                                <td>@e.Commandes</td>
+                                <td>@(e.DerniereActivite?.ToString("dd/MM/yyyy HH:mm") ?? "—")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

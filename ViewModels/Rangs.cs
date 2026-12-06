@@ -5,17 +5,17 @@ public record Rang(int XpMin, string Titre, string Icone);
 
 /// <summary>
 /// Titres de rang selon le score (XP) du joueur.
-/// Le total possible avec les 5 missions est de 1000 XP.
+/// Le total possible avec les 12 missions est de 2040 XP.
 /// </summary>
 public static class Rangs
 {
     public static readonly List<Rang> Liste = new()
     {
         new Rang(0,   "Script Kiddie", "🐣"),
-        new Rang(100, "Apprenti",      "🔰"),
-        new Rang(300, "Hacker",        "💻"),
-        new Rang(600, "Expert",        "🕶️"),
-        new Rang(900, "Légende",       "👑"),
+        new Rang(250, "Apprenti",      "🔰"),
+        new Rang(700, "Hacker",        "💻"),
+        new Rang(1300, "Expert",        "🕶️"),
+        new Rang(1800, "Légende",       "👑"),
     };
 
     /// <summary>Le rang correspondant à un score.</summary>

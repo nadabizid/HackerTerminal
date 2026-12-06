@@ -1,5 +1,7 @@
 @model HackerTerminal.Models.Mission
+@using HackerTerminal.ViewModels
 @{
+    var lecon = Lecon.Decouper(Model.Histoire);
     ViewData["Title"] = "Mission " + Model.Numero;
 }
 
@@ -49,6 +51,13 @@
                 <div class="objectif-label">🎯 OBJECTIF</div>
                 <div class="objectif-texte petit">@Model.Objectif</div>
             </div>
+
+            @if (lecon.Existe)
+            {
+                <div class="carte-jeu aide-bloc">
+                    <partial name="_Lecon" model="lecon" />
+                </div>
+            }
 
             <div class="carte-jeu aide-bloc">
                 <div class="objectif-label">⚡ COMMANDES RAPIDES</div>

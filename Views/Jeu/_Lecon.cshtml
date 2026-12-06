@@ -1,0 +1,27 @@
+@model HackerTerminal.ViewModels.Lecon
+@* Carte "leçon" réutilisée sur la page d'introduction et à côté du terminal *@
+@if (Model.Existe)
+{
+    <div class="lecon">
+        <div class="lecon-titre">📘 @Model.Titre</div>
+        <ul class="lecon-liste">
+            @foreach (var ligne in Model.Lignes)
+            {
+                var fleche = ligne.IndexOf("→", StringComparison.Ordinal);
+                var exemple = ligne.StartsWith("Exemple", StringComparison.OrdinalIgnoreCase) ? ligne.IndexOf(':') : -1;
+                if (fleche > 0)
+                {
+                    <li><code>@ligne[..fleche].Trim()</code> <span>@ligne[(fleche + 1)..].Trim()</span></li>
+                }
+                else if (exemple > 0)
+                {
+                    <li class="lecon-exemple"><span>Exemple :</span> <code>@ligne[(exemple + 1)..].Trim()</code></li>
+                }
+                else
+                {
+                    <li><span>@ligne</span></li>
+                }
+            }
+        </ul>
+    </div>
+}

@@ -2,6 +2,7 @@ using HackerTerminal.Contracts;
 using HackerTerminal.Data;
 using HackerTerminal.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 
 namespace HackerTerminal.Controllers;
@@ -37,6 +38,14 @@ public class JeuController : Controller
         ["submit"] = "valide ta réponse"
     };
 
+    /// <summary>L'admin (enseignant) ne joue pas : il est renvoyé vers le tableau de bord.</summary>
+    public override void OnActionExecuting(ActionExecutingContext context)
+    {
+        if (HttpContext.Session.GetString(SessionKeys.Pseudo) == "admin")
+            context.Result = RedirectToAction("Index", "TableauBord");
+        base.OnActionExecuting(context);
+    }
+
     /// <summary>Renvoie l'id du joueur connecté, ou null s'il n'est pas connecté.</summary>
     private int? JoueurConnecte()
     {
@@ -64,7 +73,11 @@ public class JeuController : Controller
         var terminees = cartes.Where(c => c.Etat == EtatMission.Terminee).ToList();
         ViewBag.NbTerminees = terminees.Count;
         ViewBag.NbTotal = cartes.Count;
-        ViewBag.Xp = _db.Joueurs.Where(j => j.Id == joueurId).Select(j => j.Score).FirstOrDefault();   // vrai score du joueur
+        // Le vrai score du joueur (avec la pénalité des indices), comme dans le menu
+        int score;
+        try { score = _db.Joueurs.AsNoTracking().Where(j => j.Id == joueurId).Select(j => j.Score).FirstOrDefault(); }
+        catch { score = terminees.Sum(c => c.Mission.Points); }
+        ViewBag.Xp = score;
 
         return View(cartes);
     }
@@ -170,6 +183,38 @@ public class JeuController : Controller
         vm.RangSuivant = Rangs.Suivant(vm.ScoreTotal);
         vm.PourcentageRang = Rangs.PourcentageVersSuivant(vm.ScoreTotal);
 
+        return View(vm);
+    }
+
+    // GET /Jeu/Certificat : certificat de fin de parcours (toutes les missions terminées)
+    public IActionResult Certificat()
+    {
+        var joueurId = JoueurConnecte();
+        if (joueurId == null) return RedirectToAction("Connexion", "Compte");
+
+        var missions = _progression.GetMissions();
+        if (missions.Count == 0 || !missions.All(m => _progression.EstTerminee(joueurId.Value, m.Id)))
+            return RedirectToAction(nameof(Index));
+
+        var joueur = _db.Joueurs.AsNoTracking().FirstOrDefault(j => j.Id == joueurId);
+        if (joueur == null) return RedirectToAction(nameof(Index));
+
+        var dateFin = _db.Progressions.AsNoTracking()
+            .Where(p => p.JoueurId == joueurId && p.Terminee && p.DateFin != null)
+            .Select(p => p.DateFin)
+            .Max() ?? DateTime.Now;
+
+        var vm = new CertificatViewModel
+        {
+            Pseudo = joueur.Pseudo,
+            Score = joueur.Score,
+            ScoreMax = missions.Sum(m => m.Points),
+            Rang = Rangs.Pour(joueur.Score),
+            DateObtention = dateFin,
+            Missions = missions.OrderBy(m => m.Numero).Select(m => m.Titre).ToList(),
+            // Code unique affiché sur le certificat (ex. HT-0007-20261206)
+            Code = $"HT-{joueur.Id:0000}-{dateFin:yyyyMMdd}"
+        };
         return View(vm);
     }
 

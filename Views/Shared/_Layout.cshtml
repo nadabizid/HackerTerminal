@@ -36,11 +36,14 @@
 
         <nav class="menu">
             <a class="menu-lien @(controleur == "Home" ? "actif" : "")" asp-controller="Home" asp-action="Index">🏠 Accueil</a>
-            <a class="menu-lien @(controleur == "Jeu" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">🎮 Missions</a>
+            @if (pseudo != "admin")
+            {
+                <a class="menu-lien @(controleur == "Jeu" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">🎮 Missions</a>
+            }
             <a class="menu-lien @(controleur == "Classement" ? "actif" : "")" href="/Classement">🏆 Classement</a>
             @if (pseudo == "admin")
             {
-                <a class="menu-lien" href="/Missions">🛠️ Admin</a>
+                <a class="menu-lien @(controleur == "TableauBord" ? "actif" : "")" href="/TableauBord">📊 Tableau de bord</a>
             }
         </nav>
 

@@ -1,6 +1,8 @@
 @model HackerTerminal.Models.Mission
+@using HackerTerminal.ViewModels
 @{
     ViewData["Title"] = Model.Titre;
+    var lecon = Lecon.Decouper(Model.Histoire);
 }
 
 <div class="briefing apparait">
@@ -17,10 +19,12 @@
             <div class="mascotte-nom">BIT</div>
         </div>
         <div class="dialogue-bulle">
-            <p id="histoire" class="dialogue-texte" data-texte="@Model.Histoire"></p>
+            <p id="histoire" class="dialogue-texte" data-texte="@lecon.Histoire"></p>
             <span id="suite" class="dialogue-suite">▼ clique pour tout afficher</span>
         </div>
     </div>
+
+    <partial name="_Lecon" model="lecon" />
 
     <div class="objectif-carte">
         <div class="objectif-icone">🎯</div>

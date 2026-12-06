@@ -22,12 +22,24 @@
     </div>
 </div>
 
+@if (nbTotal > 0 && nbTerminees == nbTotal)
+{
+    <div class="bandeau-certificat apparait">
+        <span class="bandeau-icone">🎓</span>
+        <div>
+            <strong>Parcours terminé, bravo !</strong><br />
+            Tu as réussi toutes les missions. Ton certificat t'attend.
+        </div>
+        <a class="btn-jeu" asp-action="Certificat">🎓 Voir mon certificat</a>
+    </div>
+}
+
 <div class="niveaux">
     @for (int i = 0; i < Model.Count; i++)
     {
         var carte = Model[i];
         var m = carte.Mission;
-        var difficulte = Math.Min(m.Numero, 5);
+        var difficulte = Math.Max(1, (int)Math.Ceiling(m.Numero * 5.0 / Math.Max(1, Model.Count)));   // de 1 à 5 selon la position dans le parcours
         var delai = (i * 0.08).ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         if (carte.Etat == EtatMission.Verrouillee)
