@@ -1,4 +1,4 @@
-﻿@using HackerTerminal.Contracts
+@using HackerTerminal.Contracts
 @{
     var pseudo = Context.Session.GetString(SessionKeys.Pseudo);
     var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
@@ -47,7 +47,7 @@
         <div class="joueur">
             @if (pseudo != null)
             {
-                <span class="joueur-puce">👾 @pseudo</span>
+                @await Component.InvokeAsync("RangJoueur")
                 <a class="btn-jeu petit secondaire" href="/Compte/Deconnexion">Quitter</a>
             }
             else

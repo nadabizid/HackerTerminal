@@ -393,3 +393,76 @@ a.niveau:hover { color: var(--texte); transform: translateY(-8px) scale(1.02); }
     .classement-ligne { grid-template-columns: 50px 1fr; }
     .classement-missions { display: none; }
 }
+
+/* ============================ RANGS, ÉTOILES, RÉCAP ============================ */
+.rang-puce {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255, 46, 151, 0.12);
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    padding: 5px 12px 5px 6px;
+    cursor: default;
+}
+.rang-icone {
+    font-size: 20px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 11, 31, 0.8);
+    border-radius: 50%;
+}
+.rang-infos { display: flex; flex-direction: column; gap: 4px; min-width: 120px; }
+.rang-ligne { font-size: 12px; color: var(--texte-doux); white-space: nowrap; }
+.rang-ligne strong { color: var(--texte); }
+.rang-barre { height: 5px; background: rgba(13, 11, 31, 0.9); border-radius: 999px; overflow: hidden; }
+.rang-barre span { display: block; height: 100%; background: linear-gradient(90deg, var(--rose), var(--jaune)); }
+.rang-xp { font-weight: 700; color: var(--jaune); font-size: 13px; white-space: nowrap; }
+
+.classement-ligne { grid-template-columns: 70px 1fr auto auto auto; }
+.classement-titre { color: var(--cyan); font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { .classement-titre { display: none; } }
+
+.etoiles span.off { filter: grayscale(1); opacity: 0.25; }
+.etoiles-message { color: var(--jaune); font-weight: 600; margin-bottom: 18px; }
+
+.reussite-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.stat { padding: 16px; text-align: center; }
+.stat-valeur { font-family: var(--pixel); font-size: 18px; margin-top: 6px; }
+.stat-valeur.jaune { color: var(--jaune); }
+.stat-valeur.petit-texte { font-size: 11px; line-height: 1.8; }
+
+.reussite-rang { display: flex; align-items: center; gap: 18px; margin-top: 16px; text-align: left; }
+.reussite-rang-icone { font-size: 52px; animation: flotte 2.5s ease-in-out infinite; }
+.reussite-rang-infos { flex: 1; }
+.reussite-rang-titre { font-size: 20px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.reussite-rang-suivant { color: var(--texte-doux); font-size: 13px; margin-top: 8px; }
+
+.recap { margin-top: 16px; text-align: left; }
+.recap-liste { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.recap-liste li { display: flex; gap: 12px; align-items: baseline; }
+.recap-liste code {
+    min-width: 70px;
+    text-align: center;
+    color: var(--jaune);
+    background: rgba(255, 225, 77, 0.1);
+    border: 1px solid rgba(255, 225, 77, 0.4);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+.recap-liste span { color: var(--texte-doux); }
+
+kbd {
+    background: rgba(13, 11, 31, 0.9);
+    border: 1px solid var(--bord);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-family: var(--code);
+    font-size: 12px;
+    color: var(--texte);
+}

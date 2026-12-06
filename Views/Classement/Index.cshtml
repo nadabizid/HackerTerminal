@@ -1,4 +1,5 @@
 @using HackerTerminal.Controllers
+@using HackerTerminal.ViewModels
 @model IEnumerable<LigneClassement>
 @{
     ViewData["Title"] = "Classement";
@@ -19,6 +20,7 @@
             @foreach (var ligne in lignes)
             {
                 var medaille = ligne.Rang switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => "#" + ligne.Rang };
+                var titre = Rangs.Pour(ligne.Score);
                 <div class="classement-ligne @(ligne.EstMoi ? "moi" : "") @(ligne.Rang <= 3 ? "podium" : "")">
                     <span class="classement-rang">@medaille</span>
                     <span class="classement-pseudo">
@@ -28,6 +30,7 @@
                             <span class="puce cyan">toi</span>
                         }
                     </span>
+                    <span class="classement-titre">@titre.Icone @titre.Titre</span>
                     <span class="classement-missions">🎯 @ligne.MissionsTerminees mission(s)</span>
                     <span class="puce xp">⭐ @ligne.Score XP</span>
                 </div>

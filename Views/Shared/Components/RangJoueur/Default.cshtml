@@ -1,0 +1,18 @@
+@model HackerTerminal.Models.Joueur
+@using HackerTerminal.ViewModels
+@{
+    var rang = Rangs.Pour(Model.Score);
+    var suivant = Rangs.Suivant(Model.Score);
+    var pourcentage = Rangs.PourcentageVersSuivant(Model.Score);
+    var infobulle = suivant == null
+        ? "Rang maximum atteint !"
+        : $"Prochain rang : {suivant.Icone} {suivant.Titre} à {suivant.XpMin} XP";
+}
+<div class="rang-puce" title="@infobulle">
+    <span class="rang-icone">@rang.Icone</span>
+    <span class="rang-infos">
+        <span class="rang-ligne"><strong>@Model.Pseudo</strong> · @rang.Titre</span>
+        <span class="rang-barre"><span style="width:@pourcentage%"></span></span>
+    </span>
+    <span class="rang-xp">@Model.Score XP</span>
+</div>

@@ -158,6 +158,25 @@
         }
     }
 
+    // ---------- Autocomplétion (touche Tab) ----------
+
+    async function completer() {
+        try {
+            const r = await fetch("/api/terminal/completion?ligne=" + encodeURIComponent(saisie.value));
+            if (!r.ok) return;
+            const resultat = await r.json();      // { ligne, options }
+            if (resultat.options && resultat.options.length > 1) {
+                // Plusieurs possibilités : on les affiche, comme un vrai terminal
+                afficherCommande(saisie.value);
+                afficher(resultat.options.join("  "), "systeme");
+            }
+            saisie.value = resultat.ligne;
+            saisie.focus();
+        } catch (e) {
+            // pas grave : on ne complète simplement pas
+        }
+    }
+
     // ---------- Victoire + confettis ----------
 
     function missionReussie() {
@@ -209,6 +228,10 @@
             const commande = saisie.value;
             saisie.value = "";
             envoyer(commande);
+        }
+        else if (e.key === "Tab") {
+            e.preventDefault();          // sinon le navigateur change de champ
+            if (!enAttente) completer();
         }
         else if (e.key === "ArrowUp") {
             e.preventDefault();
