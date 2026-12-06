@@ -1,11 +1,13 @@
 using HackerTerminal.Contracts;
 using HackerTerminal.Data;
+using HackerTerminal.Filtres;
 using HackerTerminal.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+// Règles d'accès sur toutes les pages : connexion obligatoire, admin = tableau de bord uniquement
+builder.Services.AddControllersWithViews(options => options.Filters.Add<AccesFilter>());
 
 // --- Base de données MySQL (XAMPP) via EF Core, comme au TP3 ---
 var connexion = builder.Configuration.GetConnectionString("HackerDb");

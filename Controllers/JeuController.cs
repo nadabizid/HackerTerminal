@@ -1,5 +1,6 @@
 using HackerTerminal.Contracts;
 using HackerTerminal.Data;
+using HackerTerminal.Pedagogie;
 using HackerTerminal.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -109,6 +110,7 @@ public class JeuController : Controller
         // Début de mission : on part de la racine "/"
         HttpContext.Session.SetInt32(SessionKeys.MissionId, id);
         HttpContext.Session.SetInt32(SessionKeys.DossierCourantId, racine.Id);
+        HttpContext.Session.SetInt32(TerminalApiController.CleNiveauIndice, 0);   // les indices repartent du niveau 1
 
         return View(mission);
     }
@@ -157,7 +159,7 @@ public class JeuController : Controller
                 .ToList();
 
             vm.NbCommandes = partie.Count;
-            vm.IndicesUtilises = noms.Count(n => n == "hint");
+            vm.IndicesUtilises = Math.Min(3, noms.Count(n => n == "hint"));   // 3 niveaux d'indice au maximum par partie
             vm.Etoiles = vm.IndicesUtilises == 0 ? 3 : vm.IndicesUtilises == 1 ? 2 : 1;
             vm.DejaGagne = reussites.Count >= 2;   // les XP ne se gagnent qu'à la première réussite
             vm.XpGagne = vm.DejaGagne ? 0 : Math.Max(10, mission.Points - 20 * vm.IndicesUtilises);
@@ -184,6 +186,23 @@ public class JeuController : Controller
         vm.PourcentageRang = Rangs.PourcentageVersSuivant(vm.ScoreTotal);
 
         return View(vm);
+    }
+
+    // GET /Jeu/Memo : fiche mémo des commandes, débloquées au fil des missions
+    public IActionResult Memo()
+    {
+        var joueurId = JoueurConnecte();
+        if (joueurId == null) return RedirectToAction("Connexion", "Compte");
+
+        var missions = _progression.GetMissions();
+        var fiches = ContenuPedagogique.Memo.Select(f =>
+        {
+            var mission = missions.FirstOrDefault(m => m.Numero == f.Mission);
+            bool debloquee = mission != null && _progression.EstDebloquee(joueurId.Value, mission.Id);
+            return new FicheMemoAffichage(f, debloquee, mission?.Titre ?? "");
+        }).ToList();
+
+        return View(fiches);
     }
 
     // GET /Jeu/Certificat : certificat de fin de parcours (toutes les missions terminées)

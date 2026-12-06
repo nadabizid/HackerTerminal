@@ -1,5 +1,7 @@
 @model HackerTerminal.ViewModels.ReussiteViewModel
+@using HackerTerminal.Pedagogie
 @{
+    var quiz = ContenuPedagogique.Pour(Model.Mission.Numero)?.Quiz ?? new List<QuestionQuiz>();
     ViewData["Title"] = "Mission réussie";
     var m = Model.Mission;
     var messageEtoiles = Model.Etoiles switch
@@ -67,6 +69,29 @@
         </div>
     </div>
 
+    @* ---------- Mini-quiz : vérifier qu'on a bien retenu (sans pénalité) ---------- *@
+    @if (quiz.Any())
+    {
+        <div class="carte-jeu quiz" id="quiz">
+            <div class="objectif-label">🧠 AS-TU BIEN RETENU ? <span class="quiz-info">(sans pénalité)</span></div>
+            @for (int q = 0; q < quiz.Count; q++)
+            {
+                var question = quiz[q];
+                <div class="quiz-question" data-bonne="@question.BonneReponse">
+                    <p class="quiz-intitule">@(q + 1). @question.Question</p>
+                    <div class="quiz-choix">
+                        @for (int c = 0; c < question.Choix.Length; c++)
+                        {
+                            <button type="button" class="quiz-bouton" data-index="@c">@question.Choix[c]</button>
+                        }
+                    </div>
+                    <p class="quiz-explication cache">@question.Explication</p>
+                </div>
+            }
+            <p id="quizScore" class="quiz-score cache"></p>
+        </div>
+    }
+
     @* ---------- Récap pédagogique ---------- *@
     @if (Model.CommandesApprises.Any())
     {
@@ -97,3 +122,41 @@
         <a class="btn-jeu secondaire" asp-action="Index">🗺️ Toutes les missions</a>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        // Mini-quiz : un seul essai par question, avec l'explication affichée ensuite
+        (function () {
+            const questions = document.querySelectorAll(".quiz-question");
+            let repondues = 0, justes = 0;
+            questions.forEach(q => {
+                const bonne = parseInt(q.dataset.bonne, 10);
+                q.querySelectorAll(".quiz-bouton").forEach(bouton => {
+                    bouton.addEventListener("click", () => {
+                        if (q.classList.contains("repondue")) return;
+                        q.classList.add("repondue");
+                        const choix = parseInt(bouton.dataset.index, 10);
+                        q.querySelectorAll(".quiz-bouton").forEach(b => {
+                            const i = parseInt(b.dataset.index, 10);
+                            if (i === bonne) b.classList.add("juste");
+                            else if (i === choix) b.classList.add("fausse");
+                            b.disabled = true;
+                        });
+                        const explication = q.querySelector(".quiz-explication");
+                        explication.textContent = (choix === bonne ? "✔ Exact ! " : "✖ Pas tout à fait. ") + explication.textContent;
+                        explication.classList.remove("cache");
+                        repondues++;
+                        if (choix === bonne) justes++;
+                        if (repondues === questions.length) {
+                            const score = document.getElementById("quizScore");
+                            score.textContent = justes === questions.length
+                                ? "🏅 " + justes + "/" + questions.length + " : parfait, tu as tout retenu !"
+                                : "📒 " + justes + "/" + questions.length + " : relis ta fiche mémo pour bien retenir.";
+                            score.classList.remove("cache");
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+}

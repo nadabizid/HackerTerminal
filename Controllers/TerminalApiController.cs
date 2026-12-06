@@ -1,5 +1,6 @@
 using HackerTerminal.Contracts;
 using HackerTerminal.Models;
+using HackerTerminal.Pedagogie;
 using HackerTerminal.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -113,6 +114,39 @@ public class TerminalApiController : ControllerBase
         return Ok(reponse);
     }
 
+    /// <summary>Clé de session : niveau d'indice déjà donné pour la mission en cours (0 à 3).</summary>
+    public const string CleNiveauIndice = "NiveauIndice";
+
+    /// <summary>
+    /// Donne l'indice suivant (niveau 1 = piste, 2 = méthode, 3 = solution).
+    /// Chaque niveau compte comme un indice (−20 XP). Après la solution, plus de pénalité.
+    /// </summary>
+    private TerminalReponse IndiceProgressif(int missionId, int dossierId)
+    {
+        // On passe par le moteur pour garder le dossier courant et le chemin à jour
+        var reponse = _terminal.Executer("pwd", missionId, dossierId);
+        var numero = _repo.GetMission(missionId)?.Numero ?? 0;
+        var contenu = ContenuPedagogique.Pour(numero);
+
+        if (contenu == null)
+            return _terminal.Executer("hint", missionId, dossierId);   // mission sans contenu : indice de la base
+
+        int niveau = HttpContext.Session.GetInt32(CleNiveauIndice) ?? 0;
+        if (niveau >= contenu.Indices.Length)
+        {
+            reponse.Sortie = "[INDICE] Tu as déjà la solution juste au-dessus. Relis-la bien !";
+            reponse.IndiceUtilise = false;
+            return reponse;
+        }
+
+        niveau++;
+        HttpContext.Session.SetInt32(CleNiveauIndice, niveau);
+        var suite = niveau < contenu.Indices.Length ? "  (tape encore hint pour plus d'aide, −20 XP)" : "";
+        reponse.Sortie = $"[INDICE {niveau}/{contenu.Indices.Length}] {contenu.Indices[niveau - 1]}{suite}";
+        reponse.IndiceUtilise = true;
+        return reponse;
+    }
+
     private static string PrefixeCommun(List<string> mots)
     {
         var prefixe = mots[0];
@@ -138,8 +172,10 @@ public class TerminalApiController : ControllerBase
 
         var commande = (requete?.Commande ?? "").Trim();
 
-        // Le moteur (partie d'Eya) exécute la commande
-        var reponse = _terminal.Executer(commande, missionId.Value, dossierId);
+        // "hint" : indices en 3 niveaux (piste, méthode, solution) ; sinon le moteur d'Eya
+        var reponse = commande.Equals("hint", StringComparison.OrdinalIgnoreCase)
+            ? IndiceProgressif(missionId.Value, dossierId)
+            : _terminal.Executer(commande, missionId.Value, dossierId);
 
         // On mémorise le dossier courant pour la commande suivante
         HttpContext.Session.SetInt32(SessionKeys.DossierCourantId, reponse.DossierCourantId);

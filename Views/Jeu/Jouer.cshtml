@@ -1,7 +1,9 @@
 @model HackerTerminal.Models.Mission
 @using HackerTerminal.ViewModels
+@using HackerTerminal.Pedagogie
 @{
     var lecon = Lecon.Decouper(Model.Histoire);
+    var pedago = ContenuPedagogique.Pour(Model.Numero);
     ViewData["Title"] = "Mission " + Model.Numero;
 }
 
@@ -45,7 +47,19 @@
                     <span class="mascotte petite">🤖</span>
                     <p id="bitMessage" class="bit-bulle">Salut agent ! Commence par <b>ls</b> pour voir les fichiers.</p>
                 </div>
+                <label class="interrupteur" title="Après chaque commande, Bit explique ce qui s'est passé">
+                    <input type="checkbox" id="modeExplication" checked />
+                    <span>💬 Mode explication</span>
+                </label>
             </div>
+
+            @if (pedago != null && pedago.Guide.Any())
+            {
+                <div class="carte-jeu aide-bloc">
+                    <div class="objectif-label">🧭 MODE GUIDÉ <span id="guideCompteur" class="guide-compteur"></span></div>
+                    <ol id="guideEtapes" class="guide-etapes"></ol>
+                </div>
+            }
 
             <div class="carte-jeu aide-bloc">
                 <div class="objectif-label">🎯 OBJECTIF</div>
@@ -61,7 +75,7 @@
 
             <div class="carte-jeu aide-bloc">
                 <div class="objectif-label">⚡ COMMANDES RAPIDES</div>
-                <p class="aide-astuce">Clique pour l'écrire dans le terminal.<br />Astuce : appuie sur <kbd>Tab</kbd> pour compléter un nom !</p>
+                <p class="aide-astuce">Clique pour l'écrire dans le terminal.<br />Astuce : appuie sur <kbd>Tab</kbd> pour compléter un nom !<br /><a href="/Jeu/Memo" target="_blank">📒 Ouvrir ma fiche mémo</a></p>
                 <div class="raccourcis">
                     <button type="button" class="raccourci" data-cmd="help">help</button>
                     <button type="button" class="raccourci" data-cmd="ls">ls</button>
@@ -73,7 +87,7 @@
                     <button type="button" class="raccourci" data-cmd="grep ">grep …</button>
                     <button type="button" class="raccourci" data-cmd="find ">find …</button>
                     <button type="button" class="raccourci" data-cmd="clear">clear</button>
-                    <button type="button" class="raccourci indice" data-cmd="hint">💡 hint</button>
+                    <button type="button" class="raccourci indice" data-cmd="hint">💡 indice</button>
                     <button type="button" class="raccourci valider" data-cmd="submit ">✔ submit …</button>
                 </div>
             </div>
@@ -92,5 +106,13 @@
 </div>
 
 @section Scripts {
+    <script>
+        // Contenu pédagogique de la mission (message d'accueil et étapes du mode guidé)
+        window.PEDAGO = @Json.Serialize(new
+        {
+            accueil = pedago?.MessageAccueil ?? "Salut agent ! Commence par <b>ls</b> pour voir les fichiers.",
+            guide = pedago?.Guide ?? new List<EtapeGuide>()
+        });
+    </script>
     <script src="~/js/terminal.js" asp-append-version="true"></script>
 }

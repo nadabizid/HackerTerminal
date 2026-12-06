@@ -2,6 +2,7 @@
 @{
     var pseudo = Context.Session.GetString(SessionKeys.Pseudo);
     var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <!DOCTYPE html>
 <html lang="fr">
@@ -9,11 +10,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Hacker Terminal</title>
-
-    @* Polices "jeu vidéo" : Press Start 2P (pixel) pour les titres, Fira Code pour le texte *@
+    @* Polices "jeu mobile" : Fredoka (titres), Nunito (texte), JetBrains Mono (terminal) *@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -21,42 +21,43 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    @* Décor animé : grille néon façon jeu rétro + particules *@
-    <div class="fond-grille" aria-hidden="true"></div>
-    <div class="fond-particules" aria-hidden="true">
-        <span>0</span><span>1</span><span>{ }</span><span>$</span><span>1</span>
-        <span>0</span><span>#</span><span>&gt;_</span><span>1</span><span>0</span>
+    @* Décor : nuages et bulles qui flottent *@
+    <div class="decor" aria-hidden="true">
+        <span class="nuage n1"></span><span class="nuage n2"></span><span class="nuage n3"></span>
+        <span class="bulle-deco b1"></span><span class="bulle-deco b2"></span><span class="bulle-deco b3"></span><span class="bulle-deco b4"></span>
     </div>
 
     <header class="barre">
-        <a class="logo" asp-controller="Home" asp-action="Index">
+        <a class="logo" href="@(pseudo == "admin" ? "/TableauBord" : "/")">
             <span class="logo-icone">&gt;_</span>
-            <span class="logo-texte glitch" data-text="HACKER TERMINAL">HACKER TERMINAL</span>
+            <span class="logo-texte">Hacker Terminal</span>
         </a>
 
         <nav class="menu">
-            <a class="menu-lien @(controleur == "Home" ? "actif" : "")" asp-controller="Home" asp-action="Index">🏠 Accueil</a>
-            @if (pseudo != "admin")
-            {
-                <a class="menu-lien @(controleur == "Jeu" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">🎮 Missions</a>
-            }
-            <a class="menu-lien @(controleur == "Classement" ? "actif" : "")" href="/Classement">🏆 Classement</a>
             @if (pseudo == "admin")
             {
-                <a class="menu-lien @(controleur == "TableauBord" ? "actif" : "")" href="/TableauBord">📊 Tableau de bord</a>
+                @* L'enseignant n'a accès qu'au tableau de bord *@
+                <a class="menu-lien actif" href="/TableauBord">📊 Tableau de bord</a>
+            }
+            else
+            {
+                <a class="menu-lien @(controleur == "Home" ? "actif" : "")" asp-controller="Home" asp-action="Index">🏠 Accueil</a>
+                <a class="menu-lien @(controleur == "Jeu" && action != "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">🎮 Missions</a>
+                <a class="menu-lien @(action == "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Memo">📒 Mémo</a>
+                <a class="menu-lien @(controleur == "Classement" ? "actif" : "")" href="/Classement">🏆 Classement</a>
             }
         </nav>
 
         <div class="joueur">
-            @if (pseudo != null)
+            @if (pseudo == "admin")
             {
-                @await Component.InvokeAsync("RangJoueur")
-                <a class="btn-jeu petit secondaire" href="/Compte/Deconnexion">Quitter</a>
+                <span class="joueur-puce">👩‍🏫 Enseignant</span>
             }
             else
             {
-                <a class="btn-jeu petit" href="/Compte/Connexion">Se connecter</a>
+                @await Component.InvokeAsync("RangJoueur")
             }
+            <a class="btn-jeu petit secondaire" href="/Compte/Deconnexion">Quitter</a>
         </div>
     </header>
 

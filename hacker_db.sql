@@ -84,8 +84,9 @@ CREATE TABLE historique_commande (
 --  Chaque mission n a des nœuds numérotés de n*100 à n*100+99
 -- =====================================================================
 
--- Joueur de test (mot de passe non haché : il ne peut pas se connecter, créez vos comptes via l'inscription)
-INSERT INTO joueur (id, pseudo, mot_de_passe) VALUES (1, 'test', 'test');
+-- Compte administrateur (enseignant) créé par défaut : pseudo admin / mot de passe Admin2026!
+-- Le mot de passe est haché avec PasswordHasher (comme les comptes créés par l'inscription).
+INSERT INTO joueur (id, pseudo, mot_de_passe) VALUES (1, 'admin', 'AQAAAAIAAYagAAAAEKLy2PrNyu0SCTVUmFIMpSFDvbfrE39Z3hLJ5MeV4G5q9qllingaZoFxPrCfRCJ9sg==');
 
 -- ---------- Mission 1 : Connexion établie ----------
 INSERT INTO mission (id, numero, titre, histoire, objectif, reponse_attendue, indice, points) VALUES

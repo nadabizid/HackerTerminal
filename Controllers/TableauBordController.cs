@@ -22,8 +22,11 @@ public class TableauBordController : Controller
 
     public IActionResult Index()
     {
+        // Réservé à l'enseignant : un joueur connecté est renvoyé vers ses missions
         if (HttpContext.Session.GetString(SessionKeys.Pseudo) != "admin")
-            return RedirectToAction("Connexion", "Compte");
+            return HttpContext.Session.GetInt32(SessionKeys.JoueurId) == null
+                ? RedirectToAction("Connexion", "Compte")
+                : RedirectToAction("Index", "Jeu");
 
         // On ne compte pas le compte admin dans les statistiques
         var joueurs = _db.Joueurs.AsNoTracking().Where(j => j.Pseudo != "admin").ToList();
