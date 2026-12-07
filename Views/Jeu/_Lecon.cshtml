@@ -1,9 +1,8 @@
 @model HackerTerminal.ViewModels.Lecon
-@* Carte "leçon" réutilisée sur la page d'introduction et à côté du terminal *@
 @if (Model.Existe)
 {
     <div class="lecon">
-        <div class="lecon-titre">📘 @Model.Titre</div>
+        <div class="lecon-titre">@Model.Titre</div>
         <ul class="lecon-liste">
             @foreach (var ligne in Model.Lignes)
             {

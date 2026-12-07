@@ -1,4 +1,4 @@
-@* Mise en page des pages Connexion / Inscription : SANS la barre du haut *@
+@* Fenêtre Linux de connexion / inscription devant le ciel *@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,48 +7,89 @@
     <title>@ViewData["Title"] - Hacker Terminal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/jeu.css" asp-append-version="true" />
 </head>
 <body class="page-auth">
     <div class="decor" aria-hidden="true">
-        <span class="nuage n1"></span><span class="nuage n2"></span><span class="nuage n3"></span>
-        <span class="bulle-deco b1"></span><span class="bulle-deco b2"></span><span class="bulle-deco b3"></span><span class="bulle-deco b4"></span>
+        <div class="soleil"></div>
+        <span class="nuage n1"></span>
+        <span class="nuage n2"></span>
+        <span class="nuage n3"></span>
+        <span class="nuage n4"></span>
+        <span class="nuage n5"></span>
     </div>
 
-    <main class="auth">
-        @* ---------- Panneau de présentation ---------- *@
-        <section class="auth-presentation apparait">
-            <div class="logo grand-logo">
-                <span class="logo-icone">&gt;_</span>
-                <span class="logo-texte">Hacker Terminal</span>
-            </div>
-            <h1 class="titre-pixel auth-titre">Apprends Linux<br />en jouant !</h1>
-            <p class="sous-titre">Infiltre les serveurs de CyberCorp avec de vraies commandes Linux. 12 missions, une leçon à chaque étape, et un certificat à la fin.</p>
+    <div class="linux-bureau">
+        <div class="linux-fenetre">
+            <header class="linux-titlebar">
+                <div class="linux-tb-left">
+                    <span class="linux-tb-brand">
+                        <span class="logo-icone">&gt;_</span>
+                        <span>Hacker Terminal</span>
+                    </span>
+                    <span class="linux-tb-path">~/connexion</span>
+                </div>
 
-            <div class="auth-mascotte">
-                <div class="mascotte">🤖</div>
-                <div class="bit-bulle">Salut ! Moi c'est <b>Bit</b>. Je t'accompagne pendant tout le parcours.</div>
+                <div class="linux-tb-controls" aria-hidden="true">
+                    <span class="win-btn">─</span>
+                    <span class="win-btn">□</span>
+                    <span class="win-btn close">×</span>
+                </div>
+            </header>
+
+            <div class="pc-ecran-corps">
+                <main class="auth">
+                    <section class="auth-presentation apparait">
+                        <div class="logo grand-logo">
+                            <span class="logo-icone">&gt;_</span>
+                            <span class="logo-texte">Hacker Terminal</span>
+                        </div>
+                        <h1 class="titre-pixel auth-titre">Apprends Linux<br /><span class="accent-feu">en jouant</span></h1>
+                        <p class="sous-titre">Infiltre les serveurs de CyberCorp avec de vraies commandes Linux. 12 missions, une leçon à chaque étape et un certificat à la fin.</p>
+
+                        <div class="auth-mascotte">
+                            <div class="daemon-avatar">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            </div>
+                            <div class="bit-bulle">
+                                <span class="daemon-label">Bit</span>
+                                Salut ! Je t'accompagne pendant tout ton parcours.
+                            </div>
+                        </div>
+
+                        <div class="auth-atouts">
+                            <span class="puce">Leçons guidées</span>
+                            <span class="puce xp">XP &amp; rangs</span>
+                            <span class="puce">Classement</span>
+                            <span class="puce cyan">Certificat</span>
+                        </div>
+                    </section>
+
+                    <section class="auth-formulaire">
+                        @RenderBody()
+                    </section>
+                </main>
             </div>
 
-            <div class="auth-atouts">
-                <span class="puce">📘 Leçons</span>
-                <span class="puce xp">⭐ XP &amp; rangs</span>
-                <span class="puce">🏆 Classement</span>
-                <span class="puce cyan">🎓 Certificat</span>
-            </div>
-        </section>
-
-        @* ---------- Formulaire ---------- *@
-        <section class="auth-formulaire">
-            @RenderBody()
-        </section>
-    </main>
+            <footer class="linux-panel">
+                <div class="linux-panel-left">
+                    <span class="linux-statut-dot"></span>
+                    <span class="linux-panel-info">Session prête</span>
+                </div>
+                <div class="linux-panel-tray">
+                    <span class="linux-panel-info">ISSAT Sousse 2026</span>
+                    <span id="pcHorloge" class="os-horloge">--:--:--</span>
+                </div>
+            </footer>
+        </div>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

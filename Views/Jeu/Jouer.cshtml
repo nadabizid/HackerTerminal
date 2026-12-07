@@ -8,17 +8,24 @@
 }
 
 <div class="jeu apparait">
-    @* ---------- Barre d'infos façon HUD de jeu ---------- *@
+    @* ---------- Barre HUD de session ---------- *@
     <div class="hud">
         <div class="hud-mission">
-            <span class="puce cyan">NIVEAU @Model.Numero</span>
+            <span class="puce cyan">Niveau @Model.Numero</span>
             <strong>@Model.Titre</strong>
         </div>
+        @if (pedago != null && pedago.Guide.Any())
+        {
+            <div class="breach-meter" title="Progression dans la mission">
+                <span class="breach-meter-label">Progression</span>
+                <div class="breach-meter-track"><div id="breachProgress" class="breach-meter-fill"></div></div>
+            </div>
+        }
         <div class="hud-stats">
-            <span class="puce" title="Commandes tapées">⌨️ <span id="nbCommandes">0</span></span>
-            <span class="puce" title="Indices utilisés">💡 <span id="nbIndices">0</span></span>
-            <span class="puce xp">⭐ +@Model.Points XP</span>
-            <a class="btn-jeu petit secondaire" asp-action="Index">✕ Quitter</a>
+            <span class="puce" title="Commandes tapées">Commandes <span id="nbCommandes">0</span></span>
+            <span class="puce" title="Indices utilisés">Indices <span id="nbIndices">0</span></span>
+            <span class="puce xp">+@Model.Points XP</span>
+            <a class="btn-jeu petit secondaire" asp-action="Index">Quitter</a>
         </div>
     </div>
 
@@ -26,10 +33,12 @@
         @* ---------- Le terminal ---------- *@
         <div class="fenetre">
             <div class="fenetre-barre">
-                <span class="point rouge"></span><span class="point jaune"></span><span class="point vert"></span>
-                <span class="fenetre-titre">ombre@cybercorp — bash</span>
+                <div class="fenetre-gauche">
+                    <span class="point rouge"></span><span class="point jaune"></span><span class="point vert"></span>
+                    <span class="fenetre-titre">ombre@cybercorp — bash</span>
+                </div>
+                <span class="fenetre-meta">UTF-8</span>
             </div>
-            @* data-mission-id sert au JavaScript pour la redirection après la réussite *@
             <div id="terminal" class="terminal" data-mission-id="@Model.Id">
                 <div id="sortie"></div>
                 <div class="ligne-saisie">
@@ -40,29 +49,31 @@
             </div>
         </div>
 
-        @* ---------- Panneau d'aide : Bit + objectif + commandes cliquables ---------- *@
+        @* ---------- Tiroir d'assistance système ---------- *@
         <aside class="aide">
             <div class="carte-jeu aide-bloc">
                 <div class="aide-bit">
-                    <span class="mascotte petite">🤖</span>
-                    <p id="bitMessage" class="bit-bulle">Salut agent ! Commence par <b>ls</b> pour voir les fichiers.</p>
+                    <div class="daemon-avatar petit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    </div>
+                    <p id="bitMessage" class="bit-bulle">Initialisation… tape <b>ls</b> pour inspecter le système.</p>
                 </div>
-                <label class="interrupteur" title="Après chaque commande, Bit explique ce qui s'est passé">
+                <label class="interrupteur" title="Explique automatiquement chaque commande exécutée">
                     <input type="checkbox" id="modeExplication" checked />
-                    <span>💬 Mode explication</span>
+                    <span>Mode explication</span>
                 </label>
             </div>
 
             @if (pedago != null && pedago.Guide.Any())
             {
                 <div class="carte-jeu aide-bloc">
-                    <div class="objectif-label">🧭 MODE GUIDÉ <span id="guideCompteur" class="guide-compteur"></span></div>
+                    <div class="objectif-label">Mode guidé <span id="guideCompteur" class="guide-compteur"></span></div>
                     <ol id="guideEtapes" class="guide-etapes"></ol>
                 </div>
             }
 
             <div class="carte-jeu aide-bloc">
-                <div class="objectif-label">🎯 OBJECTIF</div>
+                <div class="objectif-label">Objectif</div>
                 <div class="objectif-texte petit">@Model.Objectif</div>
             </div>
 
@@ -74,8 +85,8 @@
             }
 
             <div class="carte-jeu aide-bloc">
-                <div class="objectif-label">⚡ COMMANDES RAPIDES</div>
-                <p class="aide-astuce">Clique pour l'écrire dans le terminal.<br />Astuce : appuie sur <kbd>Tab</kbd> pour compléter un nom !<br /><a href="/Jeu/Memo" target="_blank">📒 Ouvrir ma fiche mémo</a></p>
+                <div class="objectif-label">Commandes rapides</div>
+                <p class="aide-astuce">Clique pour écrire la commande. <kbd>Tab</kbd> pour compléter · <a href="/Jeu/Memo" target="_blank">Ouvrir le mémo</a></p>
                 <div class="raccourcis">
                     <button type="button" class="raccourci" data-cmd="help">help</button>
                     <button type="button" class="raccourci" data-cmd="ls">ls</button>
@@ -87,8 +98,8 @@
                     <button type="button" class="raccourci" data-cmd="grep ">grep …</button>
                     <button type="button" class="raccourci" data-cmd="find ">find …</button>
                     <button type="button" class="raccourci" data-cmd="clear">clear</button>
-                    <button type="button" class="raccourci indice" data-cmd="hint">💡 indice</button>
-                    <button type="button" class="raccourci valider" data-cmd="submit ">✔ submit …</button>
+                    <button type="button" class="raccourci indice" data-cmd="hint">hint</button>
+                    <button type="button" class="raccourci valider" data-cmd="submit ">submit …</button>
                 </div>
             </div>
         </aside>
@@ -99,7 +110,7 @@
 <div id="succes" class="victoire cache">
     <canvas id="confettis"></canvas>
     <div class="victoire-boite">
-        <div class="victoire-titre">MISSION<br />RÉUSSIE !</div>
+        <div class="victoire-titre">Mission réussie !</div>
         <div class="victoire-xp">+@Model.Points XP</div>
         <div class="victoire-sous">Chargement de la suite…</div>
     </div>
@@ -107,10 +118,9 @@
 
 @section Scripts {
     <script>
-        // Contenu pédagogique de la mission (message d'accueil et étapes du mode guidé)
         window.PEDAGO = @Json.Serialize(new
         {
-            accueil = pedago?.MessageAccueil ?? "Salut agent ! Commence par <b>ls</b> pour voir les fichiers.",
+            accueil = pedago?.MessageAccueil ?? "Agent connecté. Commence par <b>ls</b> pour explorer le dossier courant.",
             guide = pedago?.Guide ?? new List<EtapeGuide>()
         });
     </script>

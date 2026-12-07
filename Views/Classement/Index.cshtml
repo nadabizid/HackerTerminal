@@ -7,32 +7,39 @@
 }
 
 <div class="classement apparait">
-    <h1 class="titre-pixel">🏆 Classement des hackers</h1>
-    <p class="sous-titre">Les meilleurs agents du collectif Ombre.</p>
+    <h1 class="titre-pixel">Classement des hackers</h1>
+    <p class="sous-titre">Les meilleurs agents du collectif Ombre triés par XP.</p>
 
     @if (!lignes.Any())
     {
-        <div class="carte-jeu">Aucun joueur pour le moment. Sois le premier&nbsp;!</div>
+        <div class="carte-jeu">Aucun agent enregistré pour le moment.</div>
     }
     else
     {
         <div class="carte-jeu classement-carte">
+            <div class="classement-entete-table">
+                <span>Rang</span>
+                <span>Joueur</span>
+                <span>Titre</span>
+                <span>Missions</span>
+                <span>Score</span>
+            </div>
             @foreach (var ligne in lignes)
             {
-                var medaille = ligne.Rang switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => "#" + ligne.Rang };
+                var rangTexte = $"#{ligne.Rang:D2}";
                 var titre = Rangs.Pour(ligne.Score);
                 <div class="classement-ligne @(ligne.EstMoi ? "moi" : "") @(ligne.Rang <= 3 ? "podium" : "")">
-                    <span class="classement-rang">@medaille</span>
+                    <span class="classement-rang">@rangTexte</span>
                     <span class="classement-pseudo">
-                        👾 @ligne.Pseudo
+                        @ligne.Pseudo
                         @if (ligne.EstMoi)
                         {
-                            <span class="puce cyan">toi</span>
+                            <span class="puce cyan">vous</span>
                         }
                     </span>
-                    <span class="classement-titre">@titre.Icone @titre.Titre</span>
-                    <span class="classement-missions">🎯 @ligne.MissionsTerminees mission(s)</span>
-                    <span class="puce xp">⭐ @ligne.Score XP</span>
+                    <span class="classement-titre">@titre.Titre</span>
+                    <span class="classement-missions">@ligne.MissionsTerminees mission(s)</span>
+                    <span class="puce xp">@ligne.Score XP</span>
                 </div>
             }
         </div>

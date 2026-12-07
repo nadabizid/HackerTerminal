@@ -78,6 +78,7 @@
     let etapeGuide = 0;
     const listeEtapes = document.getElementById("guideEtapes");
     const compteurGuide = document.getElementById("guideCompteur");
+    const breachProgress = document.getElementById("breachProgress");
     const caseExplication = document.getElementById("modeExplication");
 
     // Le choix "mode explication" est mémorisé dans le navigateur
@@ -102,6 +103,9 @@
             listeEtapes.appendChild(li);
         });
         if (compteurGuide) compteurGuide.textContent = Math.min(etapeGuide, guide.length) + "/" + guide.length;
+        if (breachProgress && guide.length > 0) {
+            breachProgress.style.width = Math.min(100, Math.round(etapeGuide * 100 / guide.length)) + "%";
+        }
     }
 
     function guideActif() { return etapeGuide < guide.length; }
@@ -122,7 +126,7 @@
 
     function messageGuide() {
         if (guideActif()) return "Étape " + (etapeGuide + 1) + "/" + guide.length + " : " + guide[etapeGuide].texte;
-        return "🎓 Guide terminé ! Tu sais le faire tout seul maintenant.";
+        return "Guide terminé : tu peux continuer seul.";
     }
 
     const COMMANDES_CONNUES = ["help", "pwd", "ls", "cd", "cat", "grep", "find", "clear", "hint", "submit"];
@@ -145,7 +149,7 @@
             if (["cp", "mv", "rm", "mkdir", "rmdir", "touch", "nano", "vim", "vi", "echo", "chmod"].includes(nomMin))
                 return "<b>" + nomMin + "</b> existe sous Linux, mais ce terminal est en <b>lecture seule</b> : ici, on explore sans rien modifier.";
             if (nomMin === "sudo") return "Pas besoin de <b>sudo</b> ici : tu as déjà le droit de tout lire.";
-            if (["exit", "quit", "logout"].includes(nomMin)) return "Pour quitter la mission, clique sur <b>✕ Quitter</b> en haut à droite.";
+            if (["exit", "quit", "logout"].includes(nomMin)) return "Pour quitter la mission, clique sur <b>Quitter</b> en haut à droite.";
             if (["man", "head", "tail", "wc", "tree", "history", "whoami", "less"].includes(nomMin))
                 return "<b>" + nomMin + "</b> existe sous Linux, mais elle n'est pas encore disponible dans ce jeu. Tape <b>help</b> pour voir les commandes du jeu.";
             if (nom !== nomMin && COMMANDES_CONNUES.includes(nomMin))
@@ -205,12 +209,12 @@
         if (commande.trim() === "") return;
         const nom = commande.trim().split(/\s+/)[0].toLowerCase();
 
-        if (reponse.missionReussie) { bitDit("🎉 <b>INCROYABLE !</b> Mission réussie, agent !"); return; }
-        if (reponse.indiceUtilise) { bitDit("Lis bien l'indice en jaune 😉 Chaque niveau d'indice coûte 20 XP."); return; }
+        if (reponse.missionReussie) { bitDit("<b>Mission réussie</b>, bravo agent !"); return; }
+        if (reponse.indiceUtilise) { bitDit("Lis l'indice affiché dans le terminal. Chaque niveau d'indice coûte 20 XP."); return; }
 
         const erreur = expliquerErreur(commande, reponse);
         if (erreur) {
-            afficherHtml("🤖 " + erreur, "explication erreur-expliquee");
+            afficherHtml("Bit : " + erreur, "explication erreur-expliquee");
             bitDit(erreur + (guideActif() ? "<br><br>" + messageGuide() : ""));
             return;
         }
@@ -219,15 +223,15 @@
 
         if (caseExplication && caseExplication.checked) {
             const explication = expliquerCommande(commande, reponse);
-            if (explication) afficher("💬 " + explication, "explication");
+            if (explication) afficher("Astuce : " + explication, "explication");
         }
 
         if (guide.length > 0 && (avance || guideActif())) {
-            bitDit((avance ? "✔ Bravo ! " : "") + messageGuide());
+            bitDit((avance ? "Bien joué ! " : "") + messageGuide());
         } else if (nom === "cd") {
-            bitDit("Tu as bougé ! Tape <b>ls</b> pour voir ce qu'il y a ici.");
+            bitDit("Répertoire modifié. Tape <b>ls</b> pour inspecter son contenu.");
         } else if (nom === "cat") {
-            bitDit("Lis bien… la réponse se cache souvent après « : » ou « = » 🔍");
+            bitDit("Analyse bien la sortie : la valeur attendue suit souvent « : » ou « = ».");
         }
     }
 
@@ -328,6 +332,7 @@
     // ---------- Victoire + confettis ----------
 
     function missionReussie() {
+        if (breachProgress) breachProgress.style.width = "100%";
         saisie.disabled = true;
         succes.classList.remove("cache");
         lancerConfettis();
@@ -340,7 +345,7 @@
         const ctx = canvas.getContext("2d");
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const couleurs = ["#00f0ff", "#ff2e97", "#39ff88", "#ffe14d", "#8b5cf6"];
+        const couleurs = ["#2563eb", "#0ea5e9", "#2ee59d", "#fbbf24", "#ffffff"];
         const morceaux = Array.from({ length: 160 }, () => ({
             x: Math.random() * canvas.width,
             y: -20 - Math.random() * canvas.height,
@@ -429,7 +434,7 @@
     (async function accueil() {
         saisie.disabled = true;
         await ecrireLentement("> Connexion au serveur CyberCorp...", "systeme", 18);
-        await ecrireLentement("> Pare-feu contourné. Accès invité accordé ✔", "systeme", 18);
+        await ecrireLentement("> Pare-feu contourné. Accès invité accordé.", "systeme", 18);
         await ecrireLentement("> Tape help pour voir tes commandes. Bonne chasse, agent !", "systeme", 18);
         afficher("");
         dessinerGuide();

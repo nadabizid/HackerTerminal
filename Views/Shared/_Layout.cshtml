@@ -3,6 +3,19 @@
     var pseudo = Context.Session.GetString(SessionKeys.Pseudo);
     var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var cheminCourant = controleur switch
+    {
+        "Home" => "~/accueil",
+        "Jeu" when action == "Memo" => "~/memo",
+        "Jeu" when action == "Jouer" => "~/terminal",
+        "Jeu" when action == "Mission" => "~/mission",
+        "Jeu" when action == "Certificat" => "~/certificat",
+        "Jeu" when action == "Reussite" => "~/reussite",
+        "Jeu" => "~/missions",
+        "Classement" => "~/classement",
+        "TableauBord" => "~/tableau-de-bord",
+        _ => "~"
+    };
 }
 <!DOCTYPE html>
 <html lang="fr">
@@ -10,10 +23,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Hacker Terminal</title>
-    @* Polices "jeu mobile" : Fredoka (titres), Nunito (texte), JetBrains Mono (terminal) *@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -21,53 +33,97 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    @* Décor : nuages et bulles qui flottent *@
+    @* Ciel bleu avec soleil et nuages *@
     <div class="decor" aria-hidden="true">
-        <span class="nuage n1"></span><span class="nuage n2"></span><span class="nuage n3"></span>
-        <span class="bulle-deco b1"></span><span class="bulle-deco b2"></span><span class="bulle-deco b3"></span><span class="bulle-deco b4"></span>
+        <div class="soleil"></div>
+        <span class="nuage n1"></span>
+        <span class="nuage n2"></span>
+        <span class="nuage n3"></span>
+        <span class="nuage n4"></span>
+        <span class="nuage n5"></span>
     </div>
 
-    <header class="barre">
-        <a class="logo" href="@(pseudo == "admin" ? "/TableauBord" : "/")">
-            <span class="logo-icone">&gt;_</span>
-            <span class="logo-texte">Hacker Terminal</span>
-        </a>
+    <div class="linux-bureau">
+        <div class="linux-fenetre">
+            @* Barre de titre de fenêtre Linux (boutons ─ □ × à droite) *@
+            <header class="linux-titlebar">
+                <div class="linux-tb-left">
+                    <a class="linux-tb-brand" href="@(pseudo == "admin" ? "/TableauBord" : "/")">
+                        <span class="logo-icone">&gt;_</span>
+                        <span>Hacker Terminal</span>
+                    </a>
+                    <span class="linux-tb-path">@cheminCourant</span>
+                </div>
 
-        <nav class="menu">
-            @if (pseudo == "admin")
-            {
-                @* L'enseignant n'a accès qu'au tableau de bord *@
-                <a class="menu-lien actif" href="/TableauBord">📊 Tableau de bord</a>
-            }
-            else
-            {
-                <a class="menu-lien @(controleur == "Home" ? "actif" : "")" asp-controller="Home" asp-action="Index">🏠 Accueil</a>
-                <a class="menu-lien @(controleur == "Jeu" && action != "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">🎮 Missions</a>
-                <a class="menu-lien @(action == "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Memo">📒 Mémo</a>
-                <a class="menu-lien @(controleur == "Classement" ? "actif" : "")" href="/Classement">🏆 Classement</a>
-            }
-        </nav>
+                <div class="linux-tb-controls" aria-hidden="true">
+                    <span class="win-btn" title="Réduire">─</span>
+                    <span class="win-btn" title="Agrandir">□</span>
+                    <span class="win-btn close" title="Fermer">×</span>
+                </div>
+            </header>
 
-        <div class="joueur">
-            @if (pseudo == "admin")
-            {
-                <span class="joueur-puce">👩‍🏫 Enseignant</span>
-            }
-            else
-            {
-                @await Component.InvokeAsync("RangJoueur")
-            }
-            <a class="btn-jeu petit secondaire" href="/Compte/Deconnexion">Quitter</a>
+            @* Contenu scrollable de la fenêtre *@
+            <div class="pc-ecran-corps">
+                <main class="contenu">
+                    @RenderBody()
+                </main>
+            </div>
+
+            @* Barre des tâches Linux en bas (pleine largeur, collée au bas de la fenêtre) *@
+            <footer class="linux-panel">
+                <div class="linux-panel-left">
+                    <a class="linux-start-btn" href="@(pseudo == "admin" ? "/TableauBord" : "/")" title="Accueil système">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    </a>
+
+                    <nav class="linux-tasklist" aria-label="Fenêtres et pages">
+                        @if (pseudo == "admin")
+                        {
+                            <a class="task-btn actif" href="/TableauBord">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                                <span>Tableau de bord</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="task-btn @(controleur == "Home" ? "actif" : "")" asp-controller="Home" asp-action="Index">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                <span>Accueil</span>
+                            </a>
+                            <a class="task-btn @(controleur == "Jeu" && action != "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Index">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                <span>Missions</span>
+                            </a>
+                            <a class="task-btn @(action == "Memo" ? "actif" : "")" asp-controller="Jeu" asp-action="Memo">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                <span>Mémo</span>
+                            </a>
+                            <a class="task-btn @(controleur == "Classement" ? "actif" : "")" href="/Classement">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                                <span>Classement</span>
+                            </a>
+                        }
+                    </nav>
+                </div>
+
+                <div class="linux-panel-tray joueur">
+                    @if (pseudo == "admin")
+                    {
+                        <span class="joueur-puce">Enseignant</span>
+                    }
+                    else
+                    {
+                        @await Component.InvokeAsync("RangJoueur")
+                    }
+                    <span id="pcHorloge" class="os-horloge">--:--:--</span>
+                    <a class="btn-os-quitter" href="/Compte/Deconnexion" title="Fermer la session">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Quitter</span>
+                    </a>
+                </div>
+            </footer>
         </div>
-    </header>
-
-    <main class="contenu">
-        @RenderBody()
-    </main>
-
-    <footer class="pied">
-        Hacker Terminal · jeu éducatif pour apprendre Linux · ISSAT Sousse 2026
-    </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

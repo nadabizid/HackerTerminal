@@ -6,7 +6,7 @@
 
 <div class="certificat-actions apparait">
     <a class="btn-jeu secondaire" asp-action="Index">← Missions</a>
-    <button type="button" class="btn-jeu" onclick="window.print()">🖨️ Imprimer / enregistrer en PDF</button>
+    <button type="button" class="btn-jeu" onclick="window.print()">Imprimer / Exporter PDF</button>
 </div>
 
 <div class="certificat apparait">
@@ -33,7 +33,7 @@
             </div>
             <div>
                 <div class="certificat-label">RANG</div>
-                <div class="certificat-valeur">@Model.Rang.Icone @Model.Rang.Titre</div>
+                <div class="certificat-valeur">@Model.Rang.Titre</div>
             </div>
             <div>
                 <div class="certificat-label">DATE</div>
@@ -44,16 +44,16 @@
         <div class="certificat-missions">
             @foreach (var titre in Model.Missions)
             {
-                <span>✔ @titre</span>
+                <span>✓ @titre</span>
             }
         </div>
 
         <div class="certificat-pied">
             <div class="certificat-signature">
                 <div class="signature">Collectif Ombre</div>
-                <div class="certificat-label">L'ÉQUIPE HACKER TERMINAL</div>
+                <div class="certificat-label">ÉQUIPE HACKER TERMINAL · ISSAT SOUSSE</div>
             </div>
-            <div class="certificat-sceau">🏆</div>
+            <div class="certificat-sceau">VERIFIED</div>
             <div class="certificat-code">
                 <div class="certificat-label">N° DE CERTIFICAT</div>
                 <div class="certificat-valeur code">@Model.Code</div>

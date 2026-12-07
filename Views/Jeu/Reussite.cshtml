@@ -6,25 +6,25 @@
     var m = Model.Mission;
     var messageEtoiles = Model.Etoiles switch
     {
-        3 => "Parfait ! Aucun indice utilisé.",
-        2 => "Très bien ! Rejoue sans indice pour la 3e étoile.",
-        _ => "Mission réussie ! Rejoue avec moins d'indices pour plus d'étoiles."
+        3 => "Exécution propre : aucun indice utilisé.",
+        2 => "Bon travail. Rejoue sans indice pour obtenir 3/3.",
+        _ => "Cible compromise. Réduis les indices pour améliorer ton score."
     };
 }
 
 <div class="reussite apparait">
-    <div class="trophee">🏆</div>
+    <div class="motd-tag">Mission @m.Numero terminée</div>
 
-    <div class="etoiles" title="@messageEtoiles">
+    <div class="etoiles-ligne" title="@messageEtoiles">
         @for (int i = 1; i <= 3; i++)
         {
-            <span class="@(i <= Model.Etoiles ? "on" : "off")">⭐</span>
+            <span class="etoile-bloc @(i <= Model.Etoiles ? "on" : "off")">★</span>
         }
     </div>
     <p class="etoiles-message">@messageEtoiles</p>
 
-    <h1 class="titre-pixel">Niveau @m.Numero terminé !</h1>
-    <p class="sous-titre">« @m.Titre » : le collectif Ombre a bien reçu les données. Beau travail, agent&nbsp;!</p>
+    <h1 class="titre-pixel">Mission @m.Numero terminée</h1>
+    <p class="sous-titre">« @m.Titre » — données exfiltrées et transmises au collectif Ombre.</p>
 
     @* ---------- Statistiques ---------- *@
     <div class="reussite-stats">
@@ -32,7 +32,7 @@
             <div class="objectif-label">XP GAGNÉS</div>
             @if (Model.DejaGagne)
             {
-                <div class="stat-valeur jaune petit-texte">déjà gagnés</div>
+                <div class="stat-valeur jaune petit-texte">déjà validés</div>
             }
             else
             {
@@ -41,39 +41,38 @@
         </div>
         <div class="carte-jeu stat">
             <div class="objectif-label">COMMANDES</div>
-            <div class="stat-valeur">⌨️ @Model.NbCommandes</div>
+            <div class="stat-valeur">@Model.NbCommandes</div>
         </div>
         <div class="carte-jeu stat">
             <div class="objectif-label">INDICES</div>
-            <div class="stat-valeur">💡 @Model.IndicesUtilises</div>
+            <div class="stat-valeur">@Model.IndicesUtilises</div>
         </div>
     </div>
 
     @* ---------- Rang ---------- *@
     <div class="carte-jeu reussite-rang">
-        <div class="reussite-rang-icone">@Model.Rang.Icone</div>
         <div class="reussite-rang-infos">
-            <div class="objectif-label">TON RANG</div>
-            <div class="reussite-rang-titre">@Model.Rang.Titre <span class="puce xp">⭐ @Model.ScoreTotal XP</span></div>
+            <div class="objectif-label">ACCRÉDITATION AGENT</div>
+            <div class="reussite-rang-titre">@Model.Rang.Titre <span class="puce xp">@Model.ScoreTotal XP</span></div>
             <div class="barre-xp"><div class="barre-xp-remplie" style="width:@Model.PourcentageRang%"></div></div>
             <div class="reussite-rang-suivant">
                 @if (Model.RangSuivant != null)
                 {
-                    <text>Prochain rang : @Model.RangSuivant.Icone <strong>@Model.RangSuivant.Titre</strong> à @Model.RangSuivant.XpMin XP</text>
+                    <text>Prochain palier : <strong>@Model.RangSuivant.Titre</strong> à @Model.RangSuivant.XpMin XP</text>
                 }
                 else
                 {
-                    <text>👑 Rang maximum atteint. Tu es une légende !</text>
+                    <text>Accréditation maximale atteinte.</text>
                 }
             </div>
         </div>
     </div>
 
-    @* ---------- Mini-quiz : vérifier qu'on a bien retenu (sans pénalité) ---------- *@
+    @* ---------- Mini-quiz ---------- *@
     @if (quiz.Any())
     {
         <div class="carte-jeu quiz" id="quiz">
-            <div class="objectif-label">🧠 AS-TU BIEN RETENU ? <span class="quiz-info">(sans pénalité)</span></div>
+            <div class="objectif-label">VÉRIFICATION DES ACQUIS <span class="quiz-info">(sans pénalité)</span></div>
             @for (int q = 0; q < quiz.Count; q++)
             {
                 var question = quiz[q];
@@ -96,7 +95,7 @@
     @if (Model.CommandesApprises.Any())
     {
         <div class="carte-jeu recap">
-            <div class="objectif-label">📚 COMMANDES UTILISÉES DANS CETTE MISSION</div>
+            <div class="objectif-label">COMMANDES UTILISÉES</div>
             <ul class="recap-liste">
                 @foreach (var c in Model.CommandesApprises)
                 {
@@ -109,23 +108,22 @@
     <div class="briefing-boutons centre">
         @if (Model.SuivanteId != null)
         {
-            <a class="btn-jeu grand" asp-action="Mission" asp-route-id="@Model.SuivanteId">NIVEAU SUIVANT ▶</a>
+            <a class="btn-jeu grand" asp-action="Mission" asp-route-id="@Model.SuivanteId">Niveau suivant →</a>
         }
         else
         {
-            <a class="btn-jeu grand" asp-action="Certificat">🎓 MON CERTIFICAT</a>
+            <a class="btn-jeu grand" asp-action="Certificat">Voir le certificat</a>
         }
         @if (Model.Etoiles < 3)
         {
-            <a class="btn-jeu rose" asp-action="Jouer" asp-route-id="@m.Id">↻ Rejouer pour 3 ⭐</a>
+            <a class="btn-jeu rose" asp-action="Jouer" asp-route-id="@m.Id">Rejouer (3★)</a>
         }
-        <a class="btn-jeu secondaire" asp-action="Index">🗺️ Toutes les missions</a>
+        <a class="btn-jeu secondaire" asp-action="Index">Toutes les missions</a>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // Mini-quiz : un seul essai par question, avec l'explication affichée ensuite
         (function () {
             const questions = document.querySelectorAll(".quiz-question");
             let repondues = 0, justes = 0;
@@ -143,15 +141,15 @@
                             b.disabled = true;
                         });
                         const explication = q.querySelector(".quiz-explication");
-                        explication.textContent = (choix === bonne ? "✔ Exact ! " : "✖ Pas tout à fait. ") + explication.textContent;
+                        explication.textContent = (choix === bonne ? "Exact : " : "Pas tout à fait : ") + explication.textContent;
                         explication.classList.remove("cache");
                         repondues++;
                         if (choix === bonne) justes++;
                         if (repondues === questions.length) {
                             const score = document.getElementById("quizScore");
                             score.textContent = justes === questions.length
-                                ? "🏅 " + justes + "/" + questions.length + " : parfait, tu as tout retenu !"
-                                : "📒 " + justes + "/" + questions.length + " : relis ta fiche mémo pour bien retenir.";
+                                ? "Score : " + justes + "/" + questions.length + " — maîtrise complète."
+                                : "Score : " + justes + "/" + questions.length + " — consulte man-pages pour réviser.";
                             score.classList.remove("cache");
                         }
                     });

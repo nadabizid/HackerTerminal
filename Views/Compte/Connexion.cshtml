@@ -4,30 +4,29 @@
 }
 
 <div class="compte apparait">
-    <div class="compte-icone">🔐</div>
     <h1 class="titre-pixel">Connexion</h1>
-    <p class="sous-titre">Identifie-toi pour reprendre tes missions, agent.</p>
+    <p class="sous-titre">Identifie-toi pour reprendre tes missions.</p>
 
     <div class="carte-jeu compte-carte">
         @if (TempData["Message"] != null)
         {
-            <div class="message-jeu ok">✔ @TempData["Message"]</div>
+            <div class="message-jeu ok">@TempData["Message"]</div>
         }
         @if (ViewData["Erreur"] != null)
         {
-            <div class="message-jeu erreur">✖ @ViewData["Erreur"]</div>
+            <div class="message-jeu erreur">@ViewData["Erreur"]</div>
         }
 
         <form asp-controller="Compte" asp-action="Connexion" method="post">
             <div class="mb-3">
-                <label class="form-label objectif-label">PSEUDO</label>
-                <input class="form-control" name="pseudo" required />
+                <label class="form-label objectif-label">Pseudo</label>
+                <input class="form-control" name="pseudo" placeholder="ton pseudo" required />
             </div>
             <div class="mb-4">
-                <label class="form-label objectif-label">MOT DE PASSE</label>
-                <input class="form-control" name="motDePasse" type="password" required />
+                <label class="form-label objectif-label">Mot de passe</label>
+                <input class="form-control" name="motDePasse" type="password" placeholder="••••••••" required />
             </div>
-            <button type="submit" class="btn-jeu w-100 justify-content-center">▶ SE CONNECTER</button>
+            <button type="submit" class="btn-jeu w-100 justify-content-center">Se connecter</button>
         </form>
 
         <p class="compte-lien">

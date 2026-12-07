@@ -1,12 +1,13 @@
 @model List<HackerTerminal.ViewModels.FicheMemoAffichage>
 @{
-    ViewData["Title"] = "Mes commandes";
+    ViewData["Title"] = "Man-pages";
     var nbDebloquees = Model.Count(f => f.Debloquee);
 }
 
 <div class="memo apparait">
-    <h1 class="titre-pixel">📒 Mes commandes</h1>
-    <p class="sous-titre">Ta fiche mémo se remplit à chaque nouvelle mission. @nbDebloquees / @Model.Count notions découvertes.</p>
+    <div class="motd-tag">@nbDebloquees / @Model.Count notions découvertes</div>
+    <h1 class="titre-pixel">Mémo des commandes</h1>
+    <p class="sous-titre">Ta fiche mémo Linux se complète à chaque nouvelle mission.</p>
 
     <div class="memo-grille">
         @foreach (var f in Model)
@@ -20,7 +21,7 @@
                     </div>
                     <div class="memo-syntaxe">@f.Fiche.Syntaxe</div>
                     <p class="memo-description">@f.Fiche.Description</p>
-                    <div class="memo-exemple"><span>Exemple</span> <code>@f.Fiche.Exemple</code></div>
+                    <div class="memo-exemple"><span>Exemple :</span> <code>@f.Fiche.Exemple</code></div>
                 </div>
             }
             else
@@ -30,7 +31,7 @@
                         <code class="memo-commande">???</code>
                         <span class="memo-mission">Mission @f.Fiche.Mission</span>
                     </div>
-                    <p class="memo-description">🔒 Débloque la mission @f.Fiche.Mission pour découvrir cette notion.</p>
+                    <p class="memo-description">Débloque la mission @f.Fiche.Mission pour découvrir cette notion.</p>
                 </div>
             }
         }

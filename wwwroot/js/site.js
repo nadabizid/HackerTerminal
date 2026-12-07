@@ -1,4 +1,12 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+﻿// =====================================================================
+//  OMBRE-OS : horloge en temps réel dans la barre du moniteur
+// =====================================================================
+(function () {
+    const horloge = document.getElementById("pcHorloge");
+    if (!horloge) return;
+    const majHorloge = () => {
+        horloge.textContent = new Date().toLocaleTimeString("fr-FR", { hour12: false });
+    };
+    majHorloge();
+    setInterval(majHorloge, 1000);
+})();

@@ -7,42 +7,44 @@
 
 <div class="briefing apparait">
     <div class="briefing-niveau">
-        <span class="puce cyan">NIVEAU @Model.Numero</span>
-        <span class="puce xp">⭐ +@Model.Points XP</span>
+        <span class="puce cyan">Niveau @Model.Numero</span>
+        <span class="puce xp">+@Model.Points XP</span>
     </div>
     <h1 class="titre-pixel">@Model.Titre</h1>
 
-    @* Boîte de dialogue façon jeu de rôle : Bit, le robot du collectif, raconte l'histoire *@
     <div class="dialogue">
         <div class="dialogue-perso">
-            <div class="mascotte">🤖</div>
-            <div class="mascotte-nom">BIT</div>
+            <div class="daemon-avatar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <div class="mascotte-nom">Bit</div>
         </div>
         <div class="dialogue-bulle">
             <p id="histoire" class="dialogue-texte" data-texte="@lecon.Histoire"></p>
-            <span id="suite" class="dialogue-suite">▼ clique pour tout afficher</span>
+            <span id="suite" class="dialogue-suite">Clique pour tout afficher</span>
         </div>
     </div>
 
     <partial name="_Lecon" model="lecon" />
 
     <div class="objectif-carte">
-        <div class="objectif-icone">🎯</div>
+        <div class="objectif-icone">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
         <div>
-            <div class="objectif-label">TON OBJECTIF</div>
+            <div class="objectif-label">Ton objectif</div>
             <div class="objectif-texte">@Model.Objectif</div>
         </div>
     </div>
 
     <div class="briefing-boutons">
-        <a class="btn-jeu grand" asp-action="Jouer" asp-route-id="@Model.Id">▶ LANCER LA MISSION</a>
-        <a class="btn-jeu secondaire" asp-action="Index">← Retour</a>
+        <a class="btn-jeu grand" asp-action="Jouer" asp-route-id="@Model.Id">Lancer la mission</a>
+        <a class="btn-jeu secondaire" asp-action="Index">Retour</a>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // Effet "machine à écrire" (clic = tout afficher d'un coup)
         (function () {
             const el = document.getElementById("histoire");
             const suite = document.getElementById("suite");
@@ -50,10 +52,10 @@
             let i = 0;
             const timer = setInterval(() => {
                 el.textContent = texte.slice(0, ++i);
-                if (i >= texte.length) { clearInterval(timer); suite.textContent = "✔"; }
+                if (i >= texte.length) { clearInterval(timer); suite.textContent = "Terminé"; }
             }, 22);
             el.parentElement.addEventListener("click", () => {
-                clearInterval(timer); el.textContent = texte; suite.textContent = "✔";
+                clearInterval(timer); el.textContent = texte; suite.textContent = "Terminé";
             });
         })();
     </script>
