@@ -1152,7 +1152,7 @@ kbd {
 @media print {
     @page { size: A4 landscape; margin: 10mm; }
     body, html { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; display: block !important; }
-    .os-top-panel, .linux-dock-wrap, .decor, .certificat-actions { display: none !important; }
+    .linux-titlebar, .linux-panel, .decor, .certificat-actions { display: none !important; }
     .linux-bureau, .linux-fenetre, .pc-ecran-corps {
         margin: 0 !important;
         padding: 0 !important;
